@@ -1,0 +1,1280 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Weak Bombieri--Lang Implies Coleman's Endomorphism Conjecture in Every Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\openqhead}[2]{%
+  \needspace{5\baselineskip}%
+  \medskip\noindent\textbf{Open Question #1 (#2).}\par\nopagebreak\smallskip\noindent
+}
+
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\NS}{NS}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\diag}{diag}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Kbar}{\overline{K}}
+\newcommand{\Fbar}{\overline{F}}
+
+\definecolor{provedNew}{HTML}{146636}
+\definecolor{provedNewFill}{HTML}{7AD09B}
+\definecolor{provedPriorFill}{HTML}{C6EED4}
+\definecolor{provedPriorLine}{HTML}{3F8A5F}
+\definecolor{excludedFill}{HTML}{FCE1DF}
+\definecolor{excludedLine}{HTML}{A61E17}
+\definecolor{unknownFill}{HTML}{ECEFF2}
+\definecolor{unknownLine}{HTML}{656D76}
+\definecolor{accentBlue}{HTML}{14529E}
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+
+\title[Principal Polarizations on a Cube and Coleman's Conjecture]{Weak Bombieri--Lang Implies Coleman's Endomorphism Conjecture in Every Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G10, 14K15; Secondary 11G18, 11H06, 14G05, 14K10}
+\keywords{Coleman's conjecture, Bombieri--Lang conjecture, abelian varieties, endomorphism rings, principal polarizations, Siegel moduli spaces, geometry of numbers}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 12, 2026. This version: December 12, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove that the weak Bombieri--Lang conjecture over number fields implies Coleman's endomorphism conjecture in every dimension: for abelian varieties of bounded dimension over number fields of bounded degree, only finitely many isomorphism classes of integral endomorphism rings occur, both over the ground field and over an algebraic closure. The main unconditional input is a two-sided polynomial comparison in fixed dimension between the endomorphism trace discriminant of a principally polarized abelian variety over a subfield of the complex numbers and the number of inequivalent principal polarizations on its cube. The lower bound already holds within the local isometry genus of the product polarization, without mass formulas, and compatible level structures place all resulting classes on a fixed Siegel moduli space over a common extension of bounded degree.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A basic uniformity problem in the arithmetic of abelian varieties asks whether only finitely many rings can occur as endomorphism rings once the dimension and the degree of the base field are fixed.
+Attributed to Robert Coleman in~\cite[Remark~4]{Sha96} and formalized in~\cite[Conjecture~$C(e,g)$, p.~384]{BFGR06} (see also~\cite[p.~651]{MW94}), \emph{Coleman's endomorphism conjecture} predicts that for every pair of positive integers $g$ and $d$, only finitely many isomorphism classes of rings occur as $\End_{\Kbar}(A)$ (and likewise as $\End_K(A)$; the two formulations are equivalent across all $d$ by Silverberg's theorem~\cite{Sil92}, compare~\cite[Theorem~3.4]{OSZ21}) as $A$ ranges over all $g$-dimensional abelian varieties over number fields $K$ with $[K:\Q] \le d$.
+(This conjecture on endomorphism rings over number fields should not be confused with the Coleman--Oort conjecture concerning Jacobians with complex multiplication in the Torelli locus.)
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.92cm, y=0.95cm, font=\small, >=Stealth]
+  \node[anchor=west, font=\bfseries\small] at (0.0, 3.85) {Coleman's endomorphism conjecture in the $(g,d)$ plane (general orders)};
+
+  \begin{scope}[shift={(0, 0.0)}]
+    \node[anchor=south, font=\bfseries\footnotesize, text=unknownLine] at (2.8, 3.05) {BEFORE (prior work)};
+    \fill[provedPriorFill] (0.55, 0.35) rectangle (1.50, 2.85);
+    \fill[pattern=north west lines, pattern color=provedPriorLine!55] (0.55, 0.35) rectangle (1.50, 2.85);
+    \fill[unknownFill] (1.50, 0.35) rectangle (5.20, 2.85);
+    \draw[provedPriorLine, thick] (1.50, 0.35) -- (1.50, 2.85);
+    \draw[thick, ->] (0.55, 0.35) -- (5.45, 0.35) node[right, font=\footnotesize] {$g$};
+    \draw[thick, ->] (0.55, 0.35) -- (0.55, 3.02) node[left, font=\footnotesize] {$d$};
+    \foreach \x/\lbl in {1.02/1, 2.00/2, 2.98/3, 3.96/4, 4.86/{\cdots}} {
+      \draw (\x, 0.35) -- (\x, 0.25) node[below, font=\scriptsize] {$\lbl$};
+    }
+    \foreach \y/\lbl in {0.82/1, 1.44/2, 2.06/3, 2.62/{\vdots}} {
+      \draw (0.55, \y) -- (0.45, \y) node[left, font=\scriptsize] {$\lbl$};
+    }
+    \node[rotate=90, align=center, font=\scriptsize\bfseries, text=provedNew, fill=provedPriorFill, fill opacity=0.88, text opacity=1, inner sep=1pt] at (1.02, 1.60) {$g=1$\\[-2pt]{\tiny Heilbronn}};
+    \node[align=center, font=\footnotesize\bfseries, text=unknownLine] at (3.35, 2.18) {? \ OPEN};
+    \node[align=center, font=\scriptsize, text=unknownLine] at (3.35, 1.15) {General $g \ge 2$, all $d \ge 1$\\[-1pt]{\tiny (only CM~\cite{OS18} \&}\\[-2pt]{\tiny 1-param.\ families~\cite{OSZ21})}};
+  \end{scope}
+
+  \draw[->, very thick, provedNew] (6.05, 1.60) -- (6.85, 1.60);
+
+  \begin{scope}[shift={(7.45, 0.0)}]
+    \node[anchor=south, font=\bfseries\footnotesize, text=provedNew] at (2.85, 3.05) {AFTER (Theorem~\ref{thm:coleman}, under weak BL)};
+    \fill[provedPriorFill] (0.55, 0.35) rectangle (1.50, 2.85);
+    \fill[pattern=north west lines, pattern color=provedPriorLine!55] (0.55, 0.35) rectangle (1.50, 2.85);
+    \fill[provedNewFill] (1.50, 0.35) rectangle (5.20, 2.85);
+    \draw[provedPriorLine, thick] (1.50, 0.35) -- (1.50, 2.85);
+    \draw[thick, ->] (0.55, 0.35) -- (5.45, 0.35) node[right, font=\footnotesize] {$g$};
+    \draw[thick, ->] (0.55, 0.35) -- (0.55, 3.02) node[left, font=\footnotesize] {$d$};
+    \foreach \x/\lbl in {1.02/1, 2.00/2, 2.98/3, 3.96/4, 4.86/{\cdots}} {
+      \draw (\x, 0.35) -- (\x, 0.25) node[below, font=\scriptsize] {$\lbl$};
+    }
+    \foreach \y/\lbl in {0.82/1, 1.44/2, 2.06/3, 2.62/{\vdots}} {
+      \draw (0.55, \y) -- (0.45, \y) node[left, font=\scriptsize] {$\lbl$};
+    }
+    \node[rotate=90, align=center, font=\scriptsize\bfseries, text=provedNew, fill=provedPriorFill, fill opacity=0.88, text opacity=1, inner sep=1pt] at (1.02, 1.60) {$g=1$\\[-2pt]{\tiny prior}};
+    \node[align=center, font=\scriptsize\bfseries, text=provedNew!80!black] at (3.35, 2.14) {PROVED (all $g, d \ge 1$)\\[-1pt]{\tiny assuming weak BL}};
+    \node[align=center, font=\scriptsize, text=provedNew!70!black] at (3.35, 1.05) {Finitely many\\[-1pt]$\End_K(A)$ \& $\End_{\Kbar}(A)$};
+  \end{scope}
+
+  \begin{scope}[shift={(0.55, -0.78)}]
+    \fill[provedPriorFill] (0.0, 0) rectangle (0.34, 0.22);
+    \fill[pattern=north west lines, pattern color=provedPriorLine!55] (0.0, 0) rectangle (0.34, 0.22);
+    \draw[provedPriorLine] (0.0, 0) rectangle (0.34, 0.22);
+    \node[anchor=west, font=\scriptsize] at (0.42, 0.11) {Prior proved (unconditional)};
+
+    \fill[provedNewFill] (5.35, 0) rectangle (5.69, 0.22);
+    \draw[provedNew] (5.35, 0) rectangle (5.69, 0.22);
+    \node[anchor=west, font=\scriptsize] at (5.77, 0.11) {Proved here (weak BL)};
+
+    \fill[unknownFill] (10.15, 0) rectangle (10.49, 0.22);
+    \draw[unknownLine] (10.15, 0) rectangle (10.49, 0.22);
+    \node[anchor=west, font=\scriptsize] at (10.57, 0.11) {Open};
+  \end{scope}
+\end{tikzpicture}
+\caption{Before and after Theorem~\ref{thm:coleman} in the $(g,d)$ parameter plane for Coleman's endomorphism conjecture.
+Prior unconditional results covered $g=1$ (pale green, via Heilbronn's theorem) together with CM varieties~\cite{OS18} and one-parameter families~\cite{OSZ21}, leaving general endomorphism orders open for all $g \ge 2$ (grey); Theorem~\ref{thm:coleman} establishes every $(g,d)$ assuming weak Bombieri--Lang (bold green).}
+\label{fig:overview}
+\end{figure}
+
+Coleman's conjecture implies a broad chain of uniformity conjectures for abelian varieties and K3 surfaces.
+By R\'emond~\cite[Theorem~1.1]{Rem18}, it implies uniform boundedness of minimal polarization degrees, height-free uniform boundedness of minimal $K$-isogeny degrees, and the uniform torsion conjecture $|A(K)_{\mathrm{tors}}| \le c(g,d)$.
+By Orr, Skorobogatov, and Zarhin~\cite[\S1, Theorems~4.1, 4.10, 5.2, and~6.2]{OSZ21}, it also implies Shafarevich's conjecture on the finiteness of N\'eron--Severi lattices $\NS(X_{\Kbar})$ for K3 surfaces over number fields of bounded degree, uniform boundedness of the Galois-invariant geometric Brauer groups $\Br(A_{\Kbar})^{\Gal(\Kbar/K)}$ and $\Br(X_{\Kbar})^{\Gal(\Kbar/K)}$, and V\'arilly-Alvarado's conjecture bounding $|\Br(X)/\Br_0(X)|$ for K3 surfaces with prescribed N\'eron--Severi lattice.
+
+Open in every higher dimension for more than three decades, Coleman's conjecture has seen limited unconditional progress beyond elliptic curves ($g=1$, which follows from Heilbronn's theorem on imaginary quadratic class numbers; compare~\cite[\S1]{OSZ21}); as Daw and Orr~\cite[\S1]{DO25} emphasized in discussing uniform large-Galois-orbits conjectures that would imply Coleman's conjecture, unconditional evidence beyond the CM case remains very limited.
+Orr and Skorobogatov~\cite{OS18} proved the conjecture in all dimensions for abelian varieties with complex multiplication (CM), and Orr, Skorobogatov, and Zarhin~\cite[Corollary~A.3]{OSZ21} deduced it for fibers of one-parameter families from Cadoret and Tamagawa~\cite{CT13}.
+
+For general non-CM varieties, partial results include finiteness of the rational endomorphism algebras $\End_{\overline{\Q}}(A) \otimes \Q$ for geometrically split abelian surfaces over $\Q$ (Fit\'e--Guitart~\cite{FG20}, finding $92$ algebras), class-number bounds for imaginary quadratic endomorphism fields of signature-$(2,1)$ abelian threefolds (Fit\'e--Goodman~\cite[Corollary~1.2]{FG26}), and unconditional bounds depending on the Faltings height due to Gaudron--R\'emond~\cite{GR14} (compare R\'emond~\cite{Rem18}; extended to Hodge tensors by Baldi--Binyamini--Daw--Urbanik~\cite[Theorem~4.1 and Remark~4.2]{BBDU26}).
+
+Applying the Bombieri--Lang conjecture to Coleman's conjecture faces a structural difficulty: varying the endomorphism ring (for instance across real-multiplication or quaternionic discriminants) sweeps through infinitely many varying endomorphism loci (distinct Shimura subvarieties) in the Siegel moduli space $\Acal_g$, whereas Bombieri--Lang controls rational points on a single fixed variety of general type.
+In this paper we deduce Coleman's endomorphism conjecture in every dimension from the weak Bombieri--Lang conjecture over number fields, extending the conditional-uniformity tradition initiated by Caporaso, Harris, and Mazur~\cite{CHM97}.
+
+\begin{conjecture}[Weak Bombieri--Lang over number fields]\label{conj:wbl}
+For every smooth projective geometrically integral variety $X$ of general type and positive dimension over a number field $k$, the set of rational points $X(k)$ is not Zariski dense in $X$.
+\end{conjecture}
+
+\begin{theorem}\label{thm:coleman}
+Assume Conjecture~\ref{conj:wbl}.
+For each pair of positive integers $g$ and $d$, there are only finitely many isomorphism classes of rings $\End_{\Kbar}(A)$ as $A$ ranges over all abelian varieties of dimension $g$ defined over all number fields $K$ with $[K:\Q] \le d$.
+The same finiteness holds for the rings $\End_K(A)$.
+\end{theorem}
+
+Theorem~\ref{thm:coleman} controls the integral orders $\End_{\Kbar}(A)$ and $\End_K(A)$ (Figure~\ref{fig:overview}), not merely their rational algebras $\End(A)\otimes \Q$ (whose isomorphism classes alone do not bound the indices of integral orders).
+Combined with~\cite[Theorem~1.1]{Rem18} and~\cite[\S1, Theorems~4.1, 4.10, 5.2, and~6.2]{OSZ21}, Theorem~\ref{thm:coleman} shows that Conjecture~\ref{conj:wbl} implies uniform polarization degrees, height-free uniform isogenies, uniform torsion, Shafarevich's conjecture for K3 N\'eron--Severi lattices, V\'arilly-Alvarado's conjecture, and uniform Brauer-group bounds for abelian varieties and K3 surfaces.
+
+Our main unconditional result is a two-sided polynomial comparison between the endomorphism discriminant of a principally polarized abelian variety and the number of inequivalent principal polarizations on its cube.
+Let $A$ be a principally polarized abelian variety of dimension $g \ge 1$ over a subfield $F \subseteq \C$.
+Write $E = \End_F(A)$, $r = \rank_{\Z} E$, and $D = E \otimes_{\Z} \Q$.
+Let $\tr$ denote the trace on $H_1(A(\C), \Q)$, and define $\delta(A/F)$ to be the absolute discriminant of the integral symmetric bilinear pairing $(x,y) \mapsto \tr(xy)$ on $E$:
+\[
+\delta(A/F) = |\det(\tr(e_i e_j))_{1 \le i,j \le r}|
+\]
+for any $\Z$-basis $e_1, \dots, e_r$ of $E$.
+Because $(x,y) \mapsto \tr(xy)$ is generally indefinite, the absolute value is essential.
+This invariant requires no polarization on $A$, and it is independent of the embedding $F \hookrightarrow \C$ because $\tr$ agrees with the trace on a rational $\ell$-adic Tate module~\cite[\S3]{OSZ21}.
+
+By a \emph{polarization over $F$} we mean an $F$-homomorphism to the dual abelian variety geometrically induced by an ample line bundle.
+We count principal polarizations on $A^3$ over $F$ modulo pullback by automorphisms in $\Aut_F(A^3)$, denoting the number of equivalence classes by $\pi_F(A^3)$.
+Let $\mu$ be the product principal polarization on $A^3$, and let $x \mapsto x^*$ be the Rosati involution on $E$ induced by the given principal polarization of $A$, extended to matrices over $E$ or $D$ by combining transpose with entrywise involution.
+Define $U = U(A/F)$ to be the number of equivalence classes of principal polarizations on $A^3$ over $F$ represented by $\mu H$ (with $H \in \Mat_3(E)$ a positive self-adjoint unit) admitting factorizations
+\begin{equation}\label{eq:genus-def}
+H = T^* T \quad (T \in \GL_3(D)), \qquad
+H = S_\ell^* S_\ell \quad (S_\ell \in \GL_3(E \otimes_{\Z} \Z_\ell) \text{ for every prime } \ell).
+\end{equation}
+Condition~\eqref{eq:genus-def} is independent of the representative in an $\Aut_F(A^3)$-equivalence class: replacing $H$ by $f^* H f$ with $f \in \GL_3(E)$ replaces $T$ by $Tf$ and $S_\ell$ by $S_\ell f$.
+Thus $U(A/F)$ counts the classes in the single rational and integral local isometry genus of the product polarization $\mu$, which itself contributes one class (so $U \ge 1$).
+
+\begin{theorem}\label{thm:cube}
+Let $A$ be a principally polarized abelian variety of dimension $g \ge 1$ over a subfield $F \subseteq \C$, with $E = \End_F(A)$ of $\Z$-rank $r$ and trace discriminant $\delta = \delta(A/F)$.
+Put $b = 3r$ and $C_0 = 2^{b^2} \delta^{3/2}$.
+Then
+\begin{equation}\label{eq:cube-bounds}
+\delta \le (2g)^r (4U^2 - 1)^{r(r-1)}
+\qquad\text{and}\qquad
+U \le \pi_F(A^3) \le (1 + 2 C_0^2)^{r b(b+1)/2}.
+\end{equation}
+\end{theorem}
+
+Since $r \le 4g^2$ (indeed $r \le 2g^2$ via the analytic representation $\End_F(A)\otimes_{\Z}\R \hookrightarrow \Mat_g(\C)$), Theorem~\ref{thm:cube} gives explicit two-sided polynomial bounds between $\delta(A/F)$ and $\pi_F(A^3)$ at fixed dimension $g$ (Figure~\ref{fig:cube-corridor}), unconditionally and without mass formulas.
+Narasimhan and Nori~\cite{NN81} proved qualitative finiteness of principal polarizations on any complex abelian variety modulo automorphisms, and explicit polarization counts have been studied for several classical families, including products of elliptic curves~\cite{HN65,Kan11,RS14}, abelian varieties with real or quaternionic multiplication~\cite{Lan87,Rot03}, and supersingular abelian surfaces in positive characteristic~\cite{IKO86} (Table~\ref{tab:comparison}).
+On $A$ itself, a principally polarized elliptic curve has $\pi_F(A) = 1$ regardless of its CM discriminant; passing to $A^3$ yields an explicit polynomial lower bound in arbitrary dimension directly from successive-minima gaps in $E$, using geometry of numbers alone without requiring any anti-self-adjoint structure in $E$ (which fails, for instance, for real multiplication).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.92cm, y=0.95cm, font=\small, >=Stealth]
+  \node[anchor=west, font=\bfseries\small] at (0.0, 3.85) {Cube comparison in the $(\log\delta(A/F),\, \log U)$ plane (fixed $g \ge 1$)};
+
+  \begin{scope}[shift={(0, 0.0)}]
+    \node[anchor=south, font=\bfseries\footnotesize, text=unknownLine] at (2.88, 3.12) {BEFORE (general orders $E$)};
+    \fill[unknownFill] (0.55, 0.35) rectangle (5.20, 2.95);
+    \draw[thick, ->] (0.55, 0.35) -- (5.40, 0.35) node[below, font=\scriptsize] {$\log \delta(A/F)$};
+    \draw[thick, ->] (0.55, 0.35) -- (0.55, 3.10) node[left, font=\scriptsize] {$\log U$};
+    \node[align=center, font=\footnotesize\bfseries, text=unknownLine] at (2.88, 2.12) {? \ UNCONSTRAINED};
+    \node[align=center, font=\scriptsize, text=unknownLine] at (2.88, 1.15) {Finiteness~\cite{NN81} \& special\\[-1pt]families only; no general\\[-1pt]link between $U$ and $\delta$};
+  \end{scope}
+
+  \draw[->, very thick, provedNew] (6.05, 1.65) -- (6.85, 1.65);
+
+  \begin{scope}[shift={(7.45, 0.0)}]
+    \node[anchor=south, font=\bfseries\footnotesize, text=provedNew] at (2.88, 3.12) {AFTER (Thm.~\ref{thm:cube} + Prop.~\ref{prop:ppav-uniform} ceiling)};
+    \begin{scope}
+      \clip (0.55, 0.35) rectangle (5.20, 2.95);
+      \fill[excludedFill] (0.55, 0.58) -- (2.85, 2.95) -- (0.55, 2.95) -- cycle;
+      \fill[pattern=north east lines, pattern color=excludedLine!70] (0.55, 0.58) -- (2.85, 2.95) -- (0.55, 2.95) -- cycle;
+      \fill[excludedFill] (1.10, 0.35) -- (5.20, 2.10) -- (5.20, 0.35) -- cycle;
+      \fill[pattern=north east lines, pattern color=excludedLine!70] (1.10, 0.35) -- (5.20, 2.10) -- (5.20, 0.35) -- cycle;
+      \fill[provedNewFill] (0.55, 0.35) -- (1.10, 0.35) -- (5.20, 2.10) -- (5.20, 2.95) -- (2.85, 2.95) -- (0.55, 0.58) -- cycle;
+      \draw[accentBlue, thick, dashed] (1.20, 1.25) -- (3.21, 1.25);
+      \draw[accentBlue, thick, dotted] (3.21, 1.25) -- (3.21, 0.35);
+      \fill[accentBlue] (3.21, 1.25) circle (2.2pt);
+      \node[font=\tiny\bfseries, text=excludedLine, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.6pt, align=center] at (1.44, 2.58) {Excluded\\[-1pt]upper bd};
+      \node[font=\tiny\bfseries, text=excludedLine, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.6pt, align=center] at (4.24, 0.78) {Excluded\\[-1pt]lower bd};
+      \draw[excludedLine, very thick] (0.55, 0.58) -- (2.85, 2.95);
+      \draw[excludedLine, very thick] (1.10, 0.35) -- (5.20, 2.10);
+    \end{scope}
+    \draw[thick, ->] (0.55, 0.35) -- (5.40, 0.35) node[below, font=\scriptsize] {$\log \delta(A/F)$};
+    \draw[thick, ->] (0.55, 0.35) -- (0.55, 3.10) node[left, font=\scriptsize] {$\log U$};
+    \draw[accentBlue, thick] (3.21, 0.35) -- (3.21, 0.25) node[below, font=\scriptsize, text=accentBlue] {$\log B(g,d)$};
+    \node[font=\scriptsize\bfseries, text=provedNew!70!black, align=center] at (3.92, 2.46) {Admissible\\[-1pt]corridor\\[-1pt]{\tiny\normalfont (unconditional)}};
+    \node[anchor=south, font=\scriptsize, text=accentBlue, inner sep=0.35pt, align=center] at (2.84, 1.34) {$\log U \le \log C$\\[-2pt]{\tiny(weak BL)}};
+  \end{scope}
+
+  \begin{scope}[shift={(1.50, -0.78)}]
+    \fill[provedNewFill] (0.0, 0) rectangle (0.34, 0.22);
+    \draw[provedNew] (0.0, 0) rectangle (0.34, 0.22);
+    \node[anchor=west, font=\scriptsize] at (0.42, 0.11) {Unconditional corridor (Thm.~\ref{thm:cube})};
+
+    \fill[excludedFill] (6.10, 0) rectangle (6.44, 0.22);
+    \fill[pattern=north east lines, pattern color=excludedLine!70] (6.10, 0) rectangle (6.44, 0.22);
+    \draw[excludedLine] (6.10, 0) rectangle (6.44, 0.22);
+    \node[anchor=west, font=\scriptsize] at (6.52, 0.11) {Excluded unconditionally};
+
+    \draw[accentBlue, thick, dashed] (0.0, -0.34) -- (0.38, -0.34);
+    \node[anchor=west, font=\scriptsize] at (0.42, -0.34) {Siegel moduli ceiling (weak BL)};
+
+    \fill[unknownFill] (6.10, -0.45) rectangle (6.44, -0.23);
+    \draw[unknownLine] (6.10, -0.45) rectangle (6.44, -0.23);
+    \node[anchor=west, font=\scriptsize] at (6.52, -0.34) {Unconstrained prior};
+  \end{scope}
+\end{tikzpicture}
+\caption{Before and after Theorem~\ref{thm:cube} for fixed $g \ge 1$ over any $F \subseteq \C$.
+Theorem~\ref{thm:cube} unconditionally excludes both the upper-left wedge (above the Section~\ref{sec:upper} upper bound, which also controls $\pi_F(A^3) \ge U$) and the lower-right wedge (below the cube lower bound on $U$), confining $(\log\delta(A/F),\, \log U)$ to an explicit polynomial corridor (bold green).
+Over number fields of degree at most $d$ assuming weak Bombieri--Lang, the uniform Siegel moduli ceiling $\log U \le \log C$ (blue dashed segment, Proposition~\ref{prop:ppav-uniform}) meets the lower boundary to force $\delta(A/F) \le B(g,d)$.}
+\label{fig:cube-corridor}
+\end{figure}
+
+\begin{remark}[Recent preprint on Conjecture~\ref{conj:wbl}]\label{rem:provenance}
+A public preprint dated December~11, 2026~\cite[Theorems~C(i) and~14.1]{OAI26} (for projective varieties with empty boundary divisor) states a theorem implying Conjecture~\ref{conj:wbl}.
+Its proof is external to the present paper and is neither verified nor invoked here: Theorem~\ref{thm:coleman} proves the implication from Conjecture~\ref{conj:wbl}, while Theorem~\ref{thm:cube} is unconditional.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of prior results and the results of this paper.}
+\label{tab:comparison}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+Problem & Before this paper & This paper \\
+\midrule
+Coleman's endomorphism conjecture &
+Proved for $g=1$ (Heilbronn), CM varieties~\cite{OS18}, and one-parameter families~\cite{OSZ21,CT13}; partial rational-algebra, class-number, or height-dependent bounds~\cite{FG20,FG26,GR14,BBDU26}; open for general $g \ge 2$. &
+Deduced from weak Bombieri--Lang in every dimension $g \ge 1$ and degree $d \ge 1$, for both $\End_K(A)$ and $\End_{\Kbar}(A)$ (Theorem~\ref{thm:coleman}). \\
+\addlinespace
+Endomorphism discriminant vs.\ principal polarizations &
+Qualitative finiteness~\cite{NN81}; explicit counts in special families (elliptic products~\cite{HN65,Kan11,RS14}, real/quaternionic multiplication~\cite{Lan87,Rot03}, supersingular surfaces~\cite{IKO86}); no general polynomial comparison. &
+Unconditional two-sided polynomial bounds at fixed dimension $g$ between $\delta(A/F)$ and $\pi_F(A^3)$ for every principally polarized abelian variety over $F \subseteq \C$, with lower bound already in $U$ (Theorem~\ref{thm:cube}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Organization of the paper}
+In Section~\ref{sec:upper} we prove the upper bound in Theorem~\ref{thm:cube} (and finiteness of $U$) by attaching an $E$-valued Gram matrix of a Hermite--Korkine--Zolotarev reduced $\Z$-basis of $E^3$ to each polarization class and counting entries by Frobenius ball packing.
+In Section~\ref{sec:construct}, assuming a large gap between successive Rosati minima of $E$, we construct an explicit family of product-genus principal polarizations $\mu H_m$ on $A^3$ for all odd $m \ge 1$ via unimodular scalar forms, unipotent shears, and $\ell$-adic Newton square roots.
+Section~\ref{sec:separate} shows that a gap exceeding $4U^2 - 1$ forces any equivalence between $\mu H_m$ and $\mu H_n$ (for odd $m, n \in \{1, 3, \dots, 2U+1\}$) to preserve the short subspace and hence a relative covolume invariant $c_m$, whose strictly increasing $p$-adic valuations distinguish all $U+1$ classes, completing Theorem~\ref{thm:cube}.
+In Section~\ref{sec:moduli}---inspired in its common-field moduli step by \c{T}urca\c{s}~\cite[\S2]{Tur26} (see also~\cite{AVA18})---we transport a symplectic level-$N$ marking over $L = K(P[N])$ using the $3$-adic local isometry $S_3$, descend polarized isomorphisms to any intermediate field $K \subseteq F \subseteq \Kbar$ by level-$3$ rigidity, and apply Brunebarbe~\cite{Bru20} and Abramovich--Voloch~\cite{AV96,Abr97} to bound $\delta(P/F)$ uniformly for principally polarized varieties.
+Section~\ref{sec:removal} removes the principal-polarization hypothesis via Zarhin's trick~\cite{Zar23} and an orthogonal trace splitting, proving Theorem~\ref{thm:coleman} via~\cite[Proposition~3.2(iii) and proof of Theorem~3.4]{OSZ21}.
+Section~\ref{sec:discussion} discusses limitations and three open questions.
+
+\section{Upper bound via column Gram matrices}\label{sec:upper}
+
+Throughout Sections~\ref{sec:upper}--\ref{sec:separate}, let $A$ be a principally polarized abelian variety of dimension $g \ge 1$ over a subfield $F \subseteq \C$, with $E = \End_F(A)$, $r = \rank_{\Z} E$, $D = E \otimes_{\Z} \Q$, and $b = 3r$.
+Write $\mu$ for the product principal polarization on $A^3$, and $*$ for the Rosati involution on $E$ induced by the given principal polarization of $A$, extended to $\Mat_3(E)$ and $\Mat_3(D)$ by $(X^*)_{ij} = (X_{ji})^*$.
+On real homology $V_{\R} = H_1(A(\C), \R)$, the Hermitian form associated to the principal polarization of $A$ defines a positive-definite inner product for which $*$ is the metric adjoint; on $H_1(A^3(\C), \R) = V_{\R}^3$, the product polarization $\mu$ defines the orthogonal sum of three copies of this metric.
+
+Every principal polarization $\lambda$ on $A^3$ over $F$ has the form $\lambda = \mu H$, where $H = \mu^{-1}\lambda \in \Mat_3(E)$ is an invertible element of $\Mat_3(E)$ (its inverse is $\lambda^{-1}\mu \in \Mat_3(E)$) that is self-adjoint and positive definite on $V_{\R}^3$ (comparing the positive real homology metric of $\lambda$ with that of $\mu$).
+Conversely, an automorphism $f \in \Aut_F(A^3) = \GL_3(E)$ pulls back $\mu H'$ to $\mu (f^* H' f)$.
+
+Consider the right $E$-module $E^3$ of column vectors $x = (x_1, x_2, x_3)^\top$ with entries in $E$, viewed as a free $\Z$-lattice of rank $b = 3r$.
+Each column $x \in E^3$ induces a real-linear map $V_{\R} \to V_{\R}^3$, and for any positive self-adjoint unit $H \in \Mat_3(E)$ we define the integral symmetric bilinear pairing on $E^3$ by
+\[
+\beta_H(x,y) = \tr(x^* H y) \qquad (x, y \in E^3),
+\]
+where $\tr$ is the trace on $V_{\R} = H_1(A(\C), \R)$.
+Since $H$ is positive self-adjoint on $V_{\R}^3$, it admits a positive self-adjoint square root $H^{1/2}$ on $V_{\R}^3$, and
+\[
+\beta_H(x,x) = \tr\bigl((H^{1/2} x)^* (H^{1/2} x)\bigr) = \|H^{1/2} x\|_{\mathrm{F}}^2
+\]
+is the squared Frobenius norm of the real homology operator $H^{1/2} x \colon V_{\R} \to V_{\R}^3$.
+In particular, $\beta_H$ is positive definite on $E^3 \otimes_{\Z} \R$ and integer-valued on $E^3$.
+
+\begin{lemma}\label{lem:det-beta}
+The lattice $(E^3, \beta_H)$ has determinant $\det(\beta_H) = \delta^3$, where $\delta = \delta(A/F)$.
+\end{lemma}
+
+\begin{proof}
+For $H = I$, the pairing $\beta_I(x,y) = \sum_{j=1}^3 \tr(x_j^* y_j)$ is the orthogonal direct sum of three copies of the positive Rosati trace form $(u,v) \mapsto \tr(u^* v)$ on $E$.
+Since the Rosati involution $*$ is a $\Z$-linear automorphism of $E$, its matrix in any $\Z$-basis has determinant $\pm 1$, so the positive Rosati trace form has determinant equal to the absolute determinant $\delta$ of the ordinary trace form $(u,v) \mapsto \tr(uv)$.
+Hence $\det(\beta_I) = \delta^3$.
+Finally, left multiplication by $H$ is a $\Z$-linear automorphism of $E^3$ (as $H \in \GL_3(E)$), so the Gram matrix of $\beta_H$ differs from that of $\beta_I$ by a unimodular factor on one side; thus $\det(\beta_H) = \det(\beta_I) = \delta^3$.
+\end{proof}
+
+We now construct a short $\Z$-basis of $(E^3, \beta_H)$ by iterative projection and descending size reduction (Hermite--Korkine--Zolotarev reduction).
+
+\begin{lemma}\label{lem:short-basis}
+Let $H \in \Mat_3(E)$ be a positive self-adjoint unit.
+There exists a $\Z$-basis $x_1, \dots, x_b$ of $E^3$ such that the lengths $l_i = \beta_H(x_i, x_i)^{1/2}$ satisfy
+\[
+l_i \le C_0 := 2^{b^2} \delta^{3/2} \qquad (1 \le i \le b).
+\]
+\end{lemma}
+
+\begin{proof}
+Work in the $b$-dimensional Euclidean space $(E^3 \otimes_{\Z} \R, \beta_H)$.
+Choose $\tilde{x}_1 \in E^3 \setminus \{0\}$ of minimal length $h_1 = \|\tilde{x}_1\|$.
+Because $\tilde{x}_1$ is minimal, it is primitive in $E^3$, so the orthogonal projection of $E^3$ onto $(\R \tilde{x}_1)^\perp$ is a lattice of rank $b-1$.
+Repeating inductively, at step $i$ ($1 \le i \le b$) we choose a shortest nonzero vector in the lattice obtained by projecting $E^3$ orthogonally off $\mathrm{span}_{\R}(\tilde{x}_1, \dots, \tilde{x}_{i-1})$, denote its length by $h_i$, and lift it to a vector $\tilde{x}_i \in E^3$.
+By primitivity at each stage, $\tilde{x}_1, \dots, \tilde{x}_b$ form a $\Z$-basis of $E^3$ whose Gram--Schmidt orthogonalization $u_1, \dots, u_b$ satisfies $\|u_i\| = h_i$.
+By Lemma~\ref{lem:det-beta},
+\[
+\prod_{i=1}^b h_i = \det(\beta_H)^{1/2} = \delta^{3/2}.
+\]
+
+We compare consecutive orthogonal lengths.
+For $1 \le i < b$, write the projection of $\tilde{x}_{i+1}$ off $\mathrm{span}_{\R}(\tilde{x}_1, \dots, \tilde{x}_{i-1})$ as $\alpha u_i + u_{i+1}$ with $\alpha \in \R$.
+Shifting $\tilde{x}_{i+1}$ by an integer multiple of $\tilde{x}_i$ arranges $|\alpha| \le 1/2$ without changing $u_{i+1}$.
+Since $u_{i+1} \neq 0$, this lifted projection is a nonzero vector in the $i$-th projected lattice, so minimality of $h_i$ at step $i$ gives
+\[
+h_i^2 \le \alpha^2 h_i^2 + h_{i+1}^2 \le \frac{1}{4} h_i^2 + h_{i+1}^2,
+\]
+whence $h_{i+1}^2 \ge \frac{3}{4} h_i^2$.
+By induction, $h_j^2 \le (4/3)^{i-j} h_i^2$ for every $1 \le j < i$.
+
+Next, for each $i$ we perform descending size reduction: for $j = i-1, i-2, \dots, 1$ in decreasing order, subtract an integer multiple of $\tilde{x}_j$ from $\tilde{x}_i$ so that the coefficient of $u_j$ lies in $[-1/2, 1/2]$.
+Because $\tilde{x}_j \in \mathrm{span}_{\R}(u_1, \dots, u_j)$, modifying the coefficient of $u_j$ does not alter any coefficient along $u_k$ for $k > j$.
+Let $x_1, \dots, x_b$ be the resulting $\Z$-basis of $E^3$, and write $l_i = \beta_H(x_i, x_i)^{1/2}$.
+Then
+\[
+l_i^2 \le h_i^2 + \frac{1}{4} \sum_{j=1}^{i-1} h_j^2
+\le h_i^2 \left(1 + \frac{1}{4} \sum_{k=1}^{i-1} \left(\frac{4}{3}\right)^k \right)
+= \left(\frac{4}{3}\right)^{i-1} h_i^2.
+\]
+Taking the product over $1 \le i \le b$ and extracting square roots gives
+\[
+\prod_{i=1}^b l_i \le \left(\frac{4}{3}\right)^{b(b-1)/4} \prod_{i=1}^b h_i
+= \left(\frac{4}{3}\right)^{b(b-1)/4} \delta^{3/2} \le 2^{b^2} \delta^{3/2} = C_0.
+\]
+Since $\beta_H$ is positive definite and integer-valued on $E^3$, every $l_i \ge 1$, so $l_i \le \prod_{j=1}^b l_j \le C_0$ for all $1 \le i \le b$.
+\end{proof}
+
+The next lemma shows that recording the $E$-valued Gram matrix of a $\Z$-basis determines the $\GL_3(E)$-equivalence class of $H$, even when $E$ is noncommutative and contains zero divisors.
+
+\begin{lemma}\label{lem:gram-determines}
+Let $H, H' \in \Mat_3(E)$ be positive self-adjoint units, and let $x_1, \dots, x_b$ and $x'_1, \dots, x'_b$ be $\Z$-bases of $E^3$.
+If
+\begin{equation}\label{eq:gram-equal}
+x_i^* H x_j = (x'_i)^* H' x'_j \qquad \text{for all } 1 \le i \le j \le b,
+\end{equation}
+then there exists $f \in \GL_3(E)$ such that $H = f^* H' f$.
+\end{lemma}
+
+\begin{proof}
+Because $H$ and $H'$ are self-adjoint, applying $*$ to~\eqref{eq:gram-equal} shows that $x_i^* H x_j = (x'_i)^* H' x'_j$ holds for all pairs $1 \le i, j \le b$.
+Let $f \colon E^3 \to E^3$ be the unique $\Z$-linear bijection satisfying $f(x_i) = x'_i$ for $1 \le i \le b$.
+By $\Z$-bilinearity,
+\begin{equation}\label{eq:pairing-preserved}
+f(y)^* H' f(x) = y^* H x \qquad \text{for all } x, y \in E^3.
+\end{equation}
+We verify that $f$ is right $E$-linear.
+For any $x, y \in E^3$ and $a \in E$, applying~\eqref{eq:pairing-preserved} twice gives
+\[
+f(y)^* H' f(xa) = y^* H (xa) = (y^* H x) a = \bigl(f(y)^* H' f(x)\bigr) a = f(y)^* H' \bigl(f(x)a\bigr).
+\]
+Put $w = f(xa) - f(x)a \in E^3$.
+Then $f(y)^* H' w = 0$ for every $y \in E^3$.
+Since $f$ is surjective, we may choose $y \in E^3$ with $f(y) = w$, obtaining $w^* H' w = 0$.
+Taking the trace gives $\beta_{H'}(w,w) = \tr(w^* H' w) = 0$, so positive definiteness forces $w = 0$.
+
+Thus $f(xa) = f(x)a$ for all $x \in E^3$ and $a \in E$.
+Since $f$ is a bijection, $f^{-1}$ is likewise right $E$-linear, so $f$ acts as left multiplication by a matrix in $\GL_3(E)$ (still denoted $f$).
+Evaluating~\eqref{eq:pairing-preserved} on the standard basis columns of $E^3$ yields $f^* H' f = H$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:cube}]
+For each equivalence class of principal polarizations on $A^3$ over $F$, pick a representative $\mu H$, choose a $\Z$-basis $x_1, \dots, x_b$ of $E^3$ as in Lemma~\ref{lem:short-basis}, and record the upper-triangular entries $G_{ij} = x_i^* H x_j \in E$ ($1 \le i \le j \le b$).
+By Lemma~\ref{lem:gram-determines}, distinct equivalence classes yield distinct upper-triangular records.
+
+Equip $E \otimes_{\Z} \R \cong \R^r$ with the Euclidean Rosati norm $\|u\| = \tr(u^* u)^{1/2} = \|u\|_{\mathrm{F}}$.
+On real homology $V_{\R}$, we have $G_{ij} = (H^{1/2} x_i)^* (H^{1/2} x_j)$.
+By submultiplicativity of the Frobenius norm for rectangular operators (using $\|M^*\|_{\mathrm{F}} = \|M\|_{\mathrm{F}}$),
+\[
+\|G_{ij}\| = \|G_{ij}\|_{\mathrm{F}}
+\le \|H^{1/2} x_i\|_{\mathrm{F}} \, \|H^{1/2} x_j\|_{\mathrm{F}}
+= l_i l_j \le C_0^2.
+\]
+Because $\tr(u^* u)$ is a positive integer for every nonzero $u \in E$, distinct elements of $E$ lie at distance at least $1$ from one another.
+Consequently, the open Euclidean balls of radius $1/2$ centered at elements $u \in E$ with $\|u\| \le C_0^2$ are pairwise disjoint and contained in the ball of radius $C_0^2 + 1/2$ around $0$.
+Comparing $r$-dimensional volumes shows that at most
+\[
+\left(\frac{C_0^2 + 1/2}{1/2}\right)^r = (1 + 2 C_0^2)^r
+\]
+elements of $E$ can occur as any given entry $G_{ij}$.
+Since there are $b(b+1)/2$ upper-triangular pairs $1 \le i \le j \le b$, we obtain
+\[
+U \le \pi_F(A^3) \le (1 + 2 C_0^2)^{r b(b+1)/2}.
+\]
+In particular, $U$ is finite.
+\end{proof}
+
+\section{Constructing polarizations in the product genus}\label{sec:construct}
+
+We now turn to the lower bound of Theorem~\ref{thm:cube}.
+Equip the rank-$r$ lattice $E = \End_F(A)$ with the Euclidean Rosati norm $\|x\| = \tr(x^* x)^{1/2}$.
+Note that $\|1\| = \tr(1)^{1/2} = \sqrt{2g}$.
+Let $\lambda_1 \le \lambda_2 \le \dots \le \lambda_r$ be the successive minima of $(E, \|\cdot\|)$---so $\lambda_k$ is the least real number such that $E$ contains $k$ linearly independent elements of norm at most $\lambda_k$---and set
+\[
+b_i = \max(\sqrt{2g}, \lambda_i) \qquad (1 \le i \le r).
+\]
+Since $1 \in E$ has norm $\sqrt{2g}$, we have $\lambda_1 \le \sqrt{2g}$ and therefore $b_1 = \sqrt{2g}$.
+
+Our goal in Sections~\ref{sec:construct} and~\ref{sec:separate} is to prove the successive-minima gap bound
+\begin{equation}\label{eq:gap-bound}
+b_{i+1} \le (4U^2 - 1) b_i \qquad \text{for all } 1 \le i < r.
+\end{equation}
+Suppose for contradiction that~\eqref{eq:gap-bound} fails at some index $i \in \{1, \dots, r-1\}$.
+Let $S$ be the $\Q$-linear span inside $D = E \otimes_{\Z} \Q$ of all elements $x \in E$ with $\|x\| \le b_i$.
+Because $b_i \ge \sqrt{2g} = \|1\|$ and $b_i < (4U^2-1) b_i < b_{i+1} = \lambda_{i+1}$ (using $U \ge 1$, so $(4U^2-1)b_i \ge 3\sqrt{2g} > \sqrt{2g}$), we have $\dim_{\Q} S = i$ and $1 \in S$.
+Put $O = E \cap S$.
+Then $O$ is a saturated sublattice of $E$ of rank $i$, so the quotient $E/O$ is free abelian of rank $r - i \ge 1$.
+Choose an element $z \in E$ whose image in $E/O$ is part of a $\Z$-basis; equivalently,
+\begin{equation}\label{eq:z-prim}
+z \notin O + pE \qquad \text{for every prime } p.
+\end{equation}
+We use $S$ purely as a $\Q$-vector subspace of $D$, without assuming closure under multiplication or under the Rosati involution.
+
+For every odd positive integer $m \ge 1$, we construct a principal polarization $\mu H_m$ on $A^3$ over $F$ lying in the product genus~\eqref{eq:genus-def}.
+For $m = 1$, we take $T_1 = H_1 = I$.
+For odd $m > 1$, we first build a scalar matrix $W \in \SL_3(\Z)$ whose Gram matrix has a hyperbolic antidiagonal shape modulo $m^3$.
+
+\begin{lemma}\label{lem:scalar-W}
+For every odd integer $m > 1$, there exist $W \in \SL_3(\Z)$ and integers $B, u$ coprime to $m$ such that
+\begin{equation}\label{eq:W-gram}
+W^\top W \equiv J := \begin{pmatrix} 0 & 0 & B \\ 0 & u & 0 \\ B & 0 & 0 \end{pmatrix} \pmod{m^3}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $p^e \parallel m$ be a prime-power factor of $m$ (with $p$ odd).
+In $\F_p$, the sets $\{x^2 : x \in \F_p\}$ and $\{-1 - y^2 : y \in \F_p\}$ each have cardinality $(p+1)/2$, so they intersect; thus there exist $a_0, B_0 \in \F_p$ with $1 + a_0^2 + B_0^2 = 0$.
+Since $1 \neq 0$ in $\F_p$, at least one of $a_0, B_0$ is nonzero; interchanging them if needed, we ensure $B_0 \neq 0$ in $\F_p$.
+Holding an integral lift $a$ of $a_0$ fixed, the derivative $2 B_0$ is invertible in $\F_p$ (as $p$ is odd), so Hensel's lemma lifts $B_0$ to an integer $B_p$ satisfying $1 + a^2 + B_p^2 \equiv 0 \pmod{p^{3e}}$ with $p \nmid B_p$.
+Combining these pairs across all prime powers $p^e \parallel m$ via the Chinese remainder theorem yields integers $a, B$ with $\gcd(B, m) = 1$ and $1 + a^2 + B^2 \equiv 0 \pmod{m^3}$.
+
+Choose integers $t, \beta, \gamma$ satisfying $t \equiv -a/B$, $\beta \equiv t/B$, and $\gamma \equiv 1/(2B) \pmod{m^3}$ (possible since $2B$ is a unit modulo $m^3$).
+Start with the three integer columns
+\[
+v = \begin{pmatrix} 1 \\ a \\ B \end{pmatrix}, \qquad
+w = \begin{pmatrix} 0 \\ 1 \\ t \end{pmatrix}, \qquad
+c = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix},
+\]
+whose determinant is $1$.
+Modulo $m^3$, the standard dot products satisfy
+\[
+v \cdot v = 1 + a^2 + B^2 \equiv 0, \qquad
+v \cdot w = a + Bt \equiv 0, \qquad
+v \cdot c = B, \qquad
+w \cdot c = t, \qquad
+c \cdot c = 1.
+\]
+Replace $w$ and $c$ by the unimodular column combinations
+\[
+w' = w - \beta v, \qquad c' = c - \gamma v,
+\]
+and set $W = (v \ \ w' \ \ c') \in \SL_3(\Z)$.
+Using $v \cdot v \equiv v \cdot w \equiv 0$ and $v \cdot c = B \pmod{m^3}$, we compute modulo $m^3$:
+\begin{align*}
+v \cdot v &\equiv 0, & v \cdot w' &\equiv 0, & v \cdot c' &\equiv B, \\
+w' \cdot w' &\equiv w \cdot w = 1 + t^2 =: u, & w' \cdot c' &\equiv t - \beta B \equiv 0, & c' \cdot c' &\equiv 1 - 2\gamma B \equiv 0.
+\end{align*}
+Hence $W^\top W \equiv J \pmod{m^3}$.
+Taking determinants modulo $m^3$ gives $-B^2 u = \det(J) \equiv \det(W)^2 = 1 \pmod{m^3}$, so $u$ is also coprime to $m$.
+\end{proof}
+
+We now twist $W$ by a unipotent matrix $V \in \GL_3(E)$ built from our primitive element $z \in E$ and rescale by a diagonal matrix $d_m$.
+
+\begin{proposition}\label{prop:construct-Hm}
+For each odd integer $m > 1$, let $W, B, u, J$ be as in Lemma~\ref{lem:scalar-W}, viewed in $\Mat_3(E)$ via the central embedding $\Z \hookrightarrow E$.
+Choose an integer $k$ with $2Bk \equiv -u \pmod{m^3}$, and set
+\[
+V = \begin{pmatrix} 1 & 0 & 0 \\ z & 1 & 0 \\ k z^* z & 2k z^* & 1 \end{pmatrix}, \qquad
+d_m = \diag(1/m, 1, m), \qquad
+T_m = W V d_m, \qquad
+H_m = T_m^* T_m.
+\]
+For $m = 1$, set $T_1 = H_1 = I$ (and $W = I$).
+Then for every odd positive integer $m \ge 1$:
+\begin{enumerate}
+\item $m T_m$ and $m T_m^{-1}$ lie in $\Mat_3(E)$, while $H_m \in \Mat_3(E)$ satisfies $H_m - W^\top W \in m \Mat_3(E)$.
+\item $\mu H_m$ is a principal polarization on $A^3$ over $F$.
+\item $\mu H_m$ belongs to the product genus~\eqref{eq:genus-def} counted by $U(A/F)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $m = 1$, all three assertions hold trivially with $T_1 = H_1 = W = I$.
+Assume $m > 1$.
+
+(1) Both $W \in \SL_3(\Z)$ and $V$ (lower unitriangular over $E$) belong to $\GL_3(E)$, while $m d_m$ and $m d_m^{-1}$ are integral; hence $m T_m, m T_m^{-1} \in \Mat_3(E)$.
+Preserving the order of the noncommuting entries $z$ and $z^*$, we have
+\[
+V^* J = \begin{pmatrix} 1 & z^* & k z^* z \\ 0 & 1 & 2k z \\ 0 & 0 & 1 \end{pmatrix}
+\begin{pmatrix} 0 & 0 & B \\ 0 & u & 0 \\ B & 0 & 0 \end{pmatrix}
+= \begin{pmatrix} Bk z^* z & u z^* & B \\ 2Bk z & u & 0 \\ B & 0 & 0 \end{pmatrix},
+\]
+and therefore
+\[
+V^* J V =
+\begin{pmatrix}
+(2Bk + u) z^* z & (2Bk + u) z^* & B \\
+(2Bk + u) z & u & 0 \\
+B & 0 & 0
+\end{pmatrix}
+\equiv J \pmod{m^3},
+\]
+since $2Bk + u \equiv 0 \pmod{m^3}$ and $(z^* z)^* = z^* z$.
+By Lemma~\ref{lem:scalar-W}, $W^\top W - J \in m^3 \Mat_3(\Z)$, so we may write $V^* W^\top W V = J + m^3 Z$ for some $Z \in \Mat_3(E)$.
+Because $d_m$ is diagonal and $d_m J d_m = J$, we obtain
+\begin{equation}\label{eq:Hm-formula}
+H_m = d_m (V^* W^\top W V) d_m = J + m^3 d_m Z d_m.
+\end{equation}
+The entries of $d_m Z d_m$ have denominators dividing $m^2$ (coming from the $(1,1)$ entry $m^{-2} Z_{11}$ and the $(1,2),(2,1)$ entries $m^{-1} Z_{12}, m^{-1} Z_{21}$), so $m^3 d_m Z d_m \in m \Mat_3(E)$.
+Hence $H_m \in \Mat_3(E)$ and $H_m - W^\top W \in m \Mat_3(E)$.
+
+(2) Clearly $H_m = T_m^* T_m \in \Mat_3(E)$ is self-adjoint and positive definite on $V_{\R}^3$, and $\mu H_m \colon A^3 \to (A^3)^\vee$ is an $F$-homomorphism.
+On rational homology $H_1(A^3(\C), \Q)$, the determinant of $T_m = W V d_m$ is $1$, because $\det(W) = 1$, $V$ is unipotent (unitriangular), and the diagonal factors $1/m, 1, m$ of $d_m$ cancel.
+Consequently, the alternating Riemann form of $\mu H_m$ on $H_1(A^3(\C), \Z)$ is the pullback of the Riemann form of $\mu$ by $T_m$: it is integral because $H_m \in \Mat_3(E)$ and unimodular because $\det(T_m) = 1$, and its associated Hermitian form on $\C^{3g}$ is positive definite because $T_m$ is invertible on $V_{\R}^3$.
+Thus $\mu H_m$ is a principal polarization on $A^3$ over $F$.
+
+(3) We already have $H_m = T_m^* T_m$ with $T_m \in \GL_3(D)$.
+For every prime $\ell \nmid m$, the diagonal matrix $d_m$ lies in $\GL_3(\Z_\ell)$, so $T_m \in \GL_3(E \otimes_{\Z} \Z_\ell)$ directly supplies the local isometry $S_\ell = T_m$.
+Now fix a prime $\ell \mid m$ (necessarily odd) and set
+\[
+C = (W^{-1})^* H_m W^{-1} \in \Mat_3(E \otimes_{\Z} \Z_\ell).
+\]
+By part~(1), $H_m - W^\top W \in \ell \Mat_3(E \otimes_{\Z} \Z_\ell)$, so $C$ is self-adjoint and satisfies $C - I \in \ell \Mat_3(E \otimes_{\Z} \Z_\ell)$.
+Because $\Mat_3(E \otimes_{\Z} \Z_\ell)$ is torsion-free, the matrix $M := \ell^{-1}(C - I)$ lies in $\Mat_3(E \otimes_{\Z} \Z_\ell)$ and is self-adjoint (since $\ell \in \Z$ is central).
+Since $\Mat_3(E \otimes_{\Z} \Z_\ell)$ is a finitely generated $\Z_\ell$-module, the commutative $\Z_\ell$-subalgebra $R_\ell := \Z_\ell[M] \subset \Mat_3(E \otimes_{\Z} \Z_\ell)$ is finitely generated over $\Z_\ell$, hence closed and $\ell$-adically complete in $\Mat_3(E \otimes_{\Z} \Z_\ell)$, and contains $C = I + \ell M$ with $C - I \in \ell R_\ell$.
+Every element $Y \in R_\ell$ with $Y - I \in \ell R_\ell$ has its inverse in $R_\ell$ via the convergent geometric series $\sum_{j \ge 0} (I - Y)^j$.
+Define $(Y_n)_{n \ge 0}$ in $R_\ell$ by $Y_0 = I$ and the Newton iteration
+\[
+Y_{n+1} = \frac{1}{2}\bigl(Y_n + C Y_n^{-1}\bigr).
+\]
+Since $\ell$ is odd and $Y_0 = I$, induction shows that every $Y_n$ is a self-adjoint unit in $R_\ell$ with $Y_n - I \in \ell R_\ell$ (so $2 Y_n$ is invertible in $R_\ell$), commutes with $C$, and satisfies
+\[
+Y_{n+1}^2 - C = \frac{(Y_n^2 - C)^2}{4 Y_n^2}.
+\]
+Thus $Y_n^2 - C \in \ell^{2^n} R_\ell$, and $Y_{n+1} - Y_n = (C - Y_n^2)/(2 Y_n) \to 0$ $\ell$-adically in $R_\ell$.
+The limit $Y = \lim_{n \to \infty} Y_n$ is a self-adjoint unit in $R_\ell \subset \Mat_3(E \otimes_{\Z} \Z_\ell)$ satisfying $Y^2 = C$.
+Setting $S_\ell = Y W \in \GL_3(E \otimes_{\Z} \Z_\ell)$ gives $S_\ell^* S_\ell = W^* Y^* Y W = W^* C W = H_m$.
+Therefore every $\mu H_m$ belongs to the product genus~\eqref{eq:genus-def}.
+\end{proof}
+
+\section{Distinguishing polarization classes by relative covolumes}\label{sec:separate}
+
+Continuing under the assumption that~\eqref{eq:gap-bound} fails at $i$, recall the $i$-dimensional rational subspace $S = \mathrm{span}_{\Q}\{x \in E : \|x\| \le b_i\} \subset D$ and its saturated lattice $O = E \cap S$.
+For every odd positive integer $m \ge 1$, define the intersection lattice inside $S^3 \subset D^3$ by
+\[
+\Lambda_m = (T_m E^3) \cap S^3.
+\]
+By Proposition~\ref{prop:construct-Hm}(1), both $m T_m$ and $m T_m^{-1}$ have entries in $E$, which implies
+\[
+m O^3 \subseteq \Lambda_m \subseteq m^{-1} O^3
+\]
+(if $y \in \Lambda_m$, then $my \in E^3 \cap S^3 = O^3$; if $x \in O^3$, then $T_m^{-1}(mx) = (m T_m^{-1})x \in E^3$).
+Hence $\Lambda_m$ is a full lattice in $S^3$ (of $\Z$-rank $3i$).
+Equip $S^3 \otimes_{\Q} \R$ with the sum of three copies of the Rosati metric, and define the rational invariant
+\[
+c_m = \frac{\covol(\Lambda_m)}{\covol(O^3)} \in \Q_{>0}.
+\]
+
+\begin{lemma}[Invariance of relative covolumes]\label{lem:gap-traps}
+Suppose that~\eqref{eq:gap-bound} fails at $i$, and let $m, n \in \{1, 3, \dots, 2U+1\}$ be odd integers.
+If $\mu H_m$ and $\mu H_n$ are equivalent principal polarizations on $A^3$ over $F$, then $c_m = c_n$.
+\end{lemma}
+
+\begin{proof}
+Suppose $f^* H_n f = H_m$ for some $f \in \GL_3(E)$.
+Put $G = T_n f T_m^{-1} \in \GL_3(D)$.
+Then
+\[
+G^* G = (T_m^{-1})^* f^* T_n^* T_n f T_m^{-1} = (T_m^{-1})^* (f^* H_n f) T_m^{-1} = (T_m^{-1})^* H_m T_m^{-1} = I,
+\]
+so $G$ is an isometry of $D^3$ with respect to the sum of the three Rosati metrics.
+Moreover, $mn G = (n T_n) f (m T_m^{-1}) \in \Mat_3(E)$ by Proposition~\ref{prop:construct-Hm}(1).
+
+Let $x \in E$ be any element satisfying $\|x\| \le b_i$, and let $e_j(x) \in S^3$ ($j \in \{1,2,3\}$) denote the column vector with $x$ in coordinate $j$ and $0$ elsewhere.
+Then $mn\, G(e_j(x)) \in E^3$ is an integral column whose sum-metric norm satisfies
+\[
+\|mn\, G(e_j(x))\| = mn \|e_j(x)\| = mn \|x\| \le mn b_i.
+\]
+If $m \neq n$, then $m$ and $n$ are distinct odd integers in $\{1, 3, \dots, 2U+1\}$, so $mn \le (2U+1)(2U-1) = 4U^2 - 1$.
+(If $m = n$, there is nothing to prove.)
+Since $U \ge 1$ and~\eqref{eq:gap-bound} fails at $i$, we have
+\[
+b_{i+1} > (4U^2 - 1) b_i \ge 3\sqrt{2g} > \sqrt{2g},
+\]
+so $b_{i+1} = \lambda_{i+1}$.
+Consequently, each of the three coordinates $y_1, y_2, y_3 \in E$ of $mn\, G(e_j(x))$ obeys
+\[
+\|y_k\| \le \|mn\, G(e_j(x))\| \le (4U^2 - 1) b_i < \lambda_{i+1}.
+\]
+Every coordinate $y_k$ must therefore lie in $S$: otherwise $y_k$ together with $i$ linearly independent elements of $E \cap S$ of norms at most $b_i$ would give $i+1$ linearly independent vectors of norms strictly less than $\lambda_{i+1}$, contradicting the definition of $\lambda_{i+1}$ (Figure~\ref{fig:gap-mechanism}(a)).
+
+Because the vectors $e_j(x)$ with $\|x\| \le b_i$ span $S^3$ over $\Q$, $\Q$-linearity shows that $G(S^3) \subseteq S^3$, and hence $G(S^3) = S^3$ by dimension.
+Since $G(T_m E^3) = T_n f(E^3) = T_n E^3$, intersecting with $S^3$ gives $G(\Lambda_m) = \Lambda_n$.
+Because $G$ is an isometry of $S^3 \otimes_{\Q} \R$, we conclude that $\covol(\Lambda_m) = \covol(\Lambda_n)$ and hence $c_m = c_n$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm, y=0.95cm, font=\small, >=Stealth]
+  \begin{scope}[shift={(0, 0)}]
+    \node[anchor=south, align=center, font=\bfseries\footnotesize] at (2.8, 4.18) {(a) Rosati-norm gap traps $mn\,G(e_j(x))$};
+    \fill[excludedFill] (2.8, 2.00) circle (1.92cm);
+    \fill[pattern=north east lines, pattern color=excludedLine!65] (2.8, 2.00) circle (1.92cm);
+    \draw[excludedLine, thick, dashed] (2.8, 2.00) circle (1.92cm);
+    \fill[unknownFill] (2.8, 2.00) circle (1.38cm);
+    \draw[accentBlue, thick] (2.8, 2.00) circle (1.38cm);
+    \fill[provedNewFill] (2.8, 2.00) circle (0.66cm);
+    \draw[provedNew, very thick] (2.8, 2.00) circle (0.66cm);
+
+    \draw[provedNew, very thick] (0.68, 1.24) -- (4.92, 2.76) node[right, font=\scriptsize\bfseries, text=provedNew] {$S$};
+
+    \fill[black] (2.8, 2.00) circle (1.6pt);
+    \fill[provedNew!75!black] (3.30, 2.18) circle (2.2pt);
+    \node[font=\scriptsize, text=provedNew!75!black, fill=provedNewFill, inner sep=0.6pt] at (3.24, 1.94) {$x$};
+    \fill[accentBlue] (3.92, 2.40) circle (2.4pt);
+    \node[font=\scriptsize, text=accentBlue, fill=unknownFill, inner sep=0.6pt] at (3.86, 2.16) {$y_k$};
+
+    \draw[->, thick, accentBlue, bend left=32] (3.32, 2.24) to (3.89, 2.45);
+
+    \fill[excludedLine] (1.46, 3.38) circle (2.4pt);
+    \node[anchor=east, font=\scriptsize, text=excludedLine, fill=white, fill opacity=0.85, text opacity=1, inner sep=0.8pt] at (1.36, 3.44) {$\notin S$};
+
+    \node[font=\scriptsize, text=provedNew!75!black] at (2.52, 2.34) {$b_i$};
+    \node[font=\scriptsize, text=accentBlue, fill=unknownFill, inner sep=0.6pt] at (2.68, 3.02) {$(4U^2{-}1)b_i$};
+    \node[font=\scriptsize, text=excludedLine, fill=white, fill opacity=0.88, text opacity=1, inner sep=0.8pt] at (3.30, 3.60) {$\lambda_{i+1}$};
+
+    \node[align=center, font=\scriptsize, text=black!80] at (2.8, -0.32) {No lattice point of $E \setminus O$ lies inside\\[-1pt]radius $\lambda_{i+1}$, forcing $G(S^3) = S^3$.};
+  \end{scope}
+
+  \begin{scope}[shift={(7.55, 0.28)}]
+    \node[anchor=south, align=center, font=\bfseries\footnotesize] at (2.65, 3.90) {(b) Strict $p$-adic growth of $v_p(c_{p^e})$};
+    \fill[excludedFill] (0.75, 0.42) -- (4.55, 2.50) -- (4.55, 0.42) -- cycle;
+    \fill[pattern=north east lines, pattern color=excludedLine!70] (0.75, 0.42) -- (4.55, 2.50) -- (4.55, 0.42) -- cycle;
+    \fill[provedNewFill] (0.75, 0.42) -- (4.55, 2.50) -- (4.55, 3.18) -- (0.75, 3.18) -- cycle;
+    \draw[thick, ->] (0.75, 0.42) -- (5.05, 0.42) node[right, font=\scriptsize] {$e$};
+    \draw[thick, ->] (0.75, 0.42) -- (0.75, 3.38) node[left, font=\scriptsize] {$v_p(c_{p^e})$};
+    \foreach \e in {0,1,2,3,4} {
+      \draw ({0.75 + 0.95*\e}, 0.42) -- ({0.75 + 0.95*\e}, 0.32) node[below, font=\scriptsize] {$\e$};
+    }
+    \foreach \v in {0,1,2,3,4,5} {
+      \draw (0.75, {0.42 + 0.52*\v}) -- (0.65, {0.42 + 0.52*\v}) node[left, font=\scriptsize] {$\v$};
+    }
+    \draw[provedNew, very thick] (0.75, 0.42) -- (4.55, 2.50);
+    \draw[accentBlue, very thick] (0.75, 0.42) -- (1.70, 0.94) -- (2.65, 1.98) -- (3.60, 2.50) -- (4.55, 3.02);
+    \foreach \e/\v in {0/0, 1/1, 2/3, 3/4, 4/5} {
+      \fill[accentBlue] ({0.75 + 0.95*\e}, {0.42 + 0.52*\v}) circle (2.3pt);
+    }
+    \node[font=\scriptsize\bfseries, text=provedNew!70!black, anchor=west, align=left] at (0.88, 2.86) {$\Delta v_p \ge 1$\\[-1pt]{\tiny($c_{p^{e+1}}/c_{p^e} \ge p$)}};
+    \node[font=\scriptsize, text=accentBlue, anchor=east] at (2.52, 2.22) {$v_p(c_{p^e})$};
+    \node[font=\scriptsize\bfseries, text=excludedLine, fill=white, fill opacity=0.88, text opacity=1, inner sep=1.2pt, align=center] at (3.68, 1.00) {Excluded\\[-1pt]$v_p < e$};
+
+    \node[align=center, font=\scriptsize, text=black!80] at (2.65, -0.60) {Each $p$-adic valuation strictly increases,\\[-1pt]recovering $m = \prod p^{e_p}$ uniquely from $c_m$.};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two-stage contradiction mechanism of Section~\ref{sec:separate}.
+\textbf{(a)} Under a gap $b_{i+1} > (4U^2-1) b_i$, no point of $E \setminus O$ lies inside radius $\lambda_{i+1}$, trapping every coordinate $y_k$ of $mn\,G(e_j(x))$ inside $S$ (Lemma~\ref{lem:gap-traps}).
+\textbf{(b)} For every odd prime $p$, the valuation $v_p(c_{p^e})$ increases by at least $1$ at every step $e \mapsto e+1$ (illustrated by the blue trajectory; Lemma~\ref{lem:valuation-growth}), distinguishing all $U+1$ odd moduli $m \le 2U+1$.}
+\label{fig:gap-mechanism}
+\end{figure}
+
+We now compute $c_m$ in terms of an explicit congruence subgroup of $O^2$.
+Write $q_O \colon E \to E/O$ for the quotient projection, and for every odd positive integer $m \ge 1$ define
+\begin{equation}\label{eq:Rm-def}
+R_m = \bigl\{ (x,y) \in O^2 : y - zx \in mE \ \text{ and }\ q_O(2 z^* y - z^* z x) \in m^2 (E/O) \bigr\}.
+\end{equation}
+Notice that $m^2 O^2 \subseteq R_m \subseteq O^2$, so $[O^2 : R_m]$ is finite.
+
+\begin{lemma}[Explicit index formula]\label{lem:cm-formula}
+For every odd positive integer $m \ge 1$,
+\begin{equation}\label{eq:cm-index}
+c_m = \frac{[O^2 : R_m]}{m^i}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $m = 1$, we have $T_1 = I$, $\Lambda_1 = O^3$, $R_1 = O^2$, and both sides of~\eqref{eq:cm-index} equal $1$.
+Assume $m > 1$.
+Since $W \in \SL_3(\Z)$ acts through the central copy of $\Z$, it preserves $S^3$ and $O^3$ and has determinant $1$ on $S^3$; hence multiplying on the left by $W^{-1}$ does not change the covolume of $\Lambda_m = (W V d_m E^3) \cap S^3$:
+\[
+\covol(\Lambda_m) = \covol\bigl((V d_m E^3) \cap S^3\bigr).
+\]
+By Proposition~\ref{prop:construct-Hm}(1), every element of $(V d_m E^3) \cap S^3$ lies in $m^{-1} O^3$, so we may write it uniquely as $m^{-1}(x, y, h)^\top$ with $x, y, h \in O$.
+Direct computation of the inverse of the unitriangular matrix $V$ gives
+\[
+V^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ -z & 1 & 0 \\ k z^* z & -2k z^* & 1 \end{pmatrix},
+\]
+because in the $(3,1)$ position $(k z^* z) + (-2k z^*) z + k z^* z = 0$.
+Applying $d_m^{-1} V^{-1}$ to $m^{-1}(x, y, h)^\top$ yields the column
+\[
+d_m^{-1} V^{-1} \begin{pmatrix} x/m \\ y/m \\ h/m \end{pmatrix}
+= \begin{pmatrix} x \\ (y - zx)/m \\ (h - 2k z^* y + k z^* z x)/m^2 \end{pmatrix}.
+\]
+Thus $m^{-1}(x, y, h)^\top \in V d_m E^3$ if and only if
+\[
+y - zx \in mE \qquad \text{and} \qquad h - k(2 z^* y - z^* z x) \in m^2 E.
+\]
+Since $k$ is a unit modulo $m^2$ (as $2Bk \equiv -u \pmod{m^3}$ with $u$ coprime to $m$), a given pair $(x,y) \in O^2$ admits a choice of $h \in O$ satisfying the second condition if and only if $k(2 z^* y - z^* z x) \in O + m^2 E$, i.e., if and only if $q_O(2 z^* y - z^* z x) \in m^2 (E/O)$.
+Thus $(x,y)$ admits such an $h \in O$ precisely when $(x,y) \in R_m$.
+Furthermore, because $O$ is saturated in $E$, we have $O \cap m^2 E = m^2 O$, so the admissible elements $h \in O$ for each $(x,y) \in R_m$ form a single coset modulo $m^2 O$.
+
+Therefore the lattice of numerator triples $m\bigl((V d_m E^3) \cap S^3\bigr) \subseteq O^3$ has index
+\[
+[O^2 : R_m] \cdot [O : m^2 O] = [O^2 : R_m] \, m^{2i}
+\]
+in $O^3$.
+Scaling $O^3$ (of rank $3i$) by $m^{-1}$ divides its covolume by $m^{3i}$, giving
+\[
+c_m = \frac{[O^2 : R_m] \, m^{2i}}{m^{3i}} = \frac{[O^2 : R_m]}{m^i}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Strict $p$-adic growth and multiplicativity]\label{lem:valuation-growth}
+For every odd prime $p$, the $p$-adic valuation $v_p(c_{p^e})$ is strictly increasing for $e = 0, 1, 2, \dots$ (with $v_p(c_1) = 0$).
+Moreover, $c_{mn} = c_m c_n$ whenever $m, n$ are coprime odd positive integers.
+In particular, $c_m = c_n$ implies $m = n$.
+\end{lemma}
+
+\begin{proof}
+Fix an odd prime $p$, write $R(e) = R_{p^e}$ for $e \ge 0$, and consider the sublattice
+\[
+L_0 = \Z \cdot 1 \times O \subseteq O^2,
+\]
+which has $\Z$-rank $i + 1$ (since $1 \in O$ is nonzero).
+We first verify that the linear map $(x,y) \mapsto y - zx$ from $L_0$ to $E/pE$ is injective modulo $p$, i.e., its kernel inside $L_0$ is $p L_0$.
+Indeed, suppose $(a \cdot 1, y) \in L_0$ (with $a \in \Z$, $y \in O$) satisfies $y - a z \in pE$.
+Then $a z \in O + pE$.
+By~\eqref{eq:z-prim}, the class of $z$ in $E/O$ is primitive, so $p \mid a$.
+Writing $a = p a'$, we get $y \in O \cap pE = pO$ by saturation of $O$, hence $(a \cdot 1, y) \in p L_0$.
+
+Now let $(x,y) \in R(e+1) \cap L_0$.
+Because $y - zx \in p^{e+1} E \subseteq pE$, the preceding paragraph shows that $(x,y) = p(x', y')$ for a unique $(x', y') \in L_0$.
+Dividing both defining congruences of $R(e+1)$ by $p$ gives
+\[
+y' - z x' \in p^e E \qquad \text{and} \qquad q_O(2 z^* y' - z^* z x') \in p^{2e+1} (E/O) \subseteq p^{2e}(E/O),
+\]
+using that $E$ and $E/O$ are torsion-free.
+Hence $(x', y') \in R(e) \cap L_0$, establishing the inclusion
+\[
+R(e+1) \cap L_0 \subseteq p\bigl(R(e) \cap L_0\bigr).
+\]
+Because $R(e) \supseteq p^{2e} O^2$, the lattice $R(e) \cap L_0$ has full rank $i + 1$ in $L_0$.
+Thus $[R(e) \cap L_0 : p(R(e) \cap L_0)] = p^{i+1}$.
+The natural map $(R(e) \cap L_0)/(R(e+1) \cap L_0) \hookrightarrow R(e)/R(e+1)$ is injective, so
+\[
+[R(e) : R(e+1)] \ge [R(e) \cap L_0 : R(e+1) \cap L_0] \ge p^{i+1}.
+\]
+Furthermore, $p^{2e} O^2 \subseteq R(e) \subseteq O^2$, so $[O^2 : R(e)]$ is a power of $p$ for every $e \ge 0$.
+By Lemma~\ref{lem:cm-formula},
+\[
+\frac{c_{p^{e+1}}}{c_{p^e}} = \frac{[R(e) : R(e+1)]}{p^i} \ge p,
+\]
+and both numerator and denominator are powers of $p$, so $v_p(c_{p^{e+1}}) \ge v_p(c_{p^e}) + 1$ (Figure~\ref{fig:gap-mechanism}(b)).
+Since $c_1 = 1$, $v_p(c_{p^e})$ is strictly increasing from $0$.
+
+Finally, if $m$ and $n$ are coprime odd positive integers, then $R_{mn} = R_m \cap R_n$ directly from~\eqref{eq:Rm-def} (since $E$ and $E/O$ are free abelian groups).
+Because $m^2 O^2 \subseteq R_m$ and $n^2 O^2 \subseteq R_n$, the indices $[O^2 : R_m]$ and $[O^2 : R_n]$ are coprime, whence $[O^2 : R_m \cap R_n] = [O^2 : R_m] [O^2 : R_n]$.
+Lemma~\ref{lem:cm-formula} immediately gives $c_{mn} = c_m c_n$.
+In particular, for any odd $m = \prod_p p^{e_p}$, we have $v_p(c_m) = v_p(c_{p^{e_p}})$, which uniquely determines every exponent $e_p$ and hence uniquely determines $m$.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:cube}]
+If the gap inequality~\eqref{eq:gap-bound} failed at some $1 \le i < r$, then Proposition~\ref{prop:construct-Hm} would produce $U + 1$ principal polarizations $\mu H_m$ ($m \in \{1, 3, \dots, 2U+1\}$) in the product genus~\eqref{eq:genus-def}, and Lemmas~\ref{lem:gap-traps} and~\ref{lem:valuation-growth} would imply that all $U + 1$ lie in pairwise distinct $\Aut_F(A^3)$-equivalence classes, contradicting the definition of $U$.
+Hence $b_{i+1} \le (4U^2 - 1) b_i$ for every $1 \le i < r$.
+
+By induction from $b_1 = \sqrt{2g}$, we obtain
+\[
+\lambda_i \le b_i \le \sqrt{2g}\, (4U^2 - 1)^{i-1} \qquad (1 \le i \le r).
+\]
+By definition of the successive minima, we can choose $r$ linearly independent vectors $v_1, \dots, v_r \in E$ with $\|v_i\| \le \lambda_i$ (extending an independent set each time the span of short vectors grows).
+Let $M \subseteq E$ be the finite-index sublattice spanned by $v_1, \dots, v_r$.
+As noted in the proof of Lemma~\ref{lem:det-beta}, $\delta = \delta(A/F)$ equals the determinant of the positive Rosati trace form on $E$.
+Since passing from $M$ to $E$ divides the lattice determinant by $[E : M]^2 \ge 1$, Hadamard's inequality yields
+\[
+\delta \le \det(M) \le \prod_{i=1}^r \|v_i\|^2 \le \prod_{i=1}^r b_i^2
+\le \prod_{i=1}^r (2g) (4U^2 - 1)^{2(i-1)}
+= (2g)^r (4U^2 - 1)^{r(r-1)}.
+\]
+This calculation also covers $r = 1$, where no gap step is needed and $\delta = \|1\|^2 = 2g$.
+Combined with Section~\ref{sec:upper}, this completes the proof of Theorem~\ref{thm:cube}.
+\end{proof}
+
+\section{Counting polarizations over a common field}\label{sec:moduli}
+
+We now connect the lower bound of Theorem~\ref{thm:cube} to Conjecture~\ref{conj:wbl} on a fixed Siegel moduli space.
+For a positive integer $h$ and an integer $N > 12h$ divisible by $3$, fix a primitive $N$-th root of unity $\zeta_N \in \C$, put $k_0 = \Q(\zeta_N)$, and let $\Acal_h(N)$ be the fine moduli space over $k_0$ parametrizing principally polarized $h$-dimensional abelian varieties $(B, \lambda)$ equipped with a full symplectic level-$N$ marking
+\[
+\alpha \colon (\Z/N\Z)^{2h} \xrightarrow{\ \sim\ } B[N]
+\]
+matching the standard symplectic pairing on $(\Z/N\Z)^{2h}$ with the Weil pairing $e_{\lambda, N}$ (with respect to $\zeta_N$).
+Over $\C$, $\Acal_h(N)(\C)$ is a smooth connected quotient of the Siegel upper half-space $\mathfrak{H}_h$ by the neat congruence subgroup $\Gamma_h(N) \subset \mathrm{Sp}_{2h}(\Z)$; hence $\Acal_h(N)$ is a smooth, quasi-projective, geometrically integral variety over $k_0$.
+By Brunebarbe~\cite[Theorem~1.4]{Bru20} (Theorem~1.6 in the preprint version), because $N > 12h$, every positive-dimensional geometric subvariety of $\Acal_h(N)$ is of general type (meaning that a smooth projective model has big canonical bundle, rather than merely being of log general type).
+In the terminology of Abramovich and Voloch~\cite[Definition~1.4]{AV96}, $\Acal_h(N)$ is a \emph{geometrically Mordellic} variety.
+
+\begin{lemma}[Uniformity over individual fields]\label{lem:uniform-fields}
+Assume Conjecture~\ref{conj:wbl}.
+Let $Y$ be a geometrically integral quasi-projective variety over a number field $k$ such that every positive-dimensional geometric subvariety of $Y$ is of general type.
+Then for every integer $e \ge 1$, there exists a constant $C(Y, k, e)$ such that
+\[
+\# Y(L) \le C(Y, k, e)
+\]
+for every finite extension $L/k$ with $[L:k] = e$.
+\end{lemma}
+
+\begin{proof}
+If $\dim Y = 0$, the assertion is immediate.
+Suppose $\dim Y \ge 1$.
+This is the fixed-family case $Y \to \Spec k$ of Abramovich and Voloch~\cite[Theorem~1.7]{AV96}, whose geometric hypothesis is~\cite[Definition~1.4]{AV96} (with degree-$e$ extensions $L/k$ encoded via Weil restriction over the base).
+The fibered-power conjecture required in~\cite[Theorem~1.7]{AV96} is proved unconditionally by Abramovich~\cite[Theorem~0.1]{Abr97}.
+As explicitly noted in~\cite[proof of Theorem~B]{Bre22}, for a fixed geometrically Mordellic variety over a field $k$, the argument of~\cite[Theorem~1.7]{AV96} uses only that $k$ satisfies weak Bombieri--Lang (without requiring the geometric Lang conjecture).
+
+To verify that Conjecture~\ref{conj:wbl} supplies the weak Bombieri--Lang input for arbitrary integral varieties $V$ of general type over a number field $K$: if $V$ is geometrically integral, passing to a common dense open subset of $V$ and a smooth projective model yields non-density of $V(K)$; if $V$ is integral in characteristic zero but not geometrically integral, then $V$ has no smooth $K$-rational point (such a point would lie on a unique $\Gal(\Kbar/K)$-stable geometric irreducible component, contradicting transitivity of Galois on the components), so $V(K)$ is contained in the proper singular locus of $V$.
+\end{proof}
+
+\begin{corollary}\label{cor:uniform-siegel}
+Assume Conjecture~\ref{conj:wbl}, and fix $h \ge 1$, $N > 12h$ divisible by $3$, and $d_0 \ge 1$.
+Put $k_0 = \Q(\zeta_N)$ and
+\[
+C(h, N, d_0) := \max\bigl\{ C(\Acal_h(N), k_0, e) : 1 \le e \le d_0 / [k_0 : \Q] \bigr\}
+\]
+(or $0$ if $d_0 < [k_0 : \Q]$).
+Then $\#\Acal_h(N)(L) \le C(h, N, d_0)$ for every number field $L \supseteq k_0$ with $[L:\Q] \le d_0$.
+\end{corollary}
+
+\begin{proof}
+Since $\Acal_h(N)$ is geometrically integral and geometrically Mordellic over $k_0$, Lemma~\ref{lem:uniform-fields} applies to $Y = \Acal_h(N)$ for each relative degree $e = [L : k_0] \le d_0 / [k_0 : \Q]$.
+\end{proof}
+
+Note that Corollary~\ref{cor:uniform-siegel} bounds $\#\Acal_h(N)(L)$ field by field and never requires finiteness of the union over all such $L$ (compare~\cite[Lemma~2.2]{Tur26} for $h = 2$).
+For any fixed number field $L \supseteq k_0$, finiteness of $\Acal_h(N)(L)$ also follows directly by Noetherian induction, passing to a finite extension $L'/L$ defining each positive-dimensional geometric component $W$ so Conjecture~\ref{conj:wbl} confines $W(L')$ (and hence $\Acal_h(N)(L) \cap W$) to a proper closed subset of $W$.
+
+Next we record the elementary mod-$3$ congruence rigidity (compare Silverberg~\cite{Sil92} for endomorphism fields and Serre's level-$N \ge 3$ rigidity for polarized automorphisms) needed to trivialize geometric endomorphisms and descend polarized isomorphisms over one common torsion field.
+
+\begin{lemma}[Mod-$3$ rigidity and endomorphism field]\label{lem:mod3-rigidity}
+Let $M \in \GL_m(\Z)$ be an element of finite order satisfying $M \equiv I \pmod{3}$.
+Then $M = I$.
+Consequently, if $(P, \lambda_P)$ is a principally polarized abelian variety of dimension $a \ge 1$ over a number field $K$ (with a fixed embedding $\Kbar \hookrightarrow \C$) and $N$ is a power of $3$ with $N \ge 3$, then:
+\begin{enumerate}
+\item Every geometric endomorphism in $\End_{\Kbar}(P)$ is defined over $L := K(P[N])$.
+\item The field $L$ contains $k_0 = \Q(\zeta_N)$ and satisfies $[L:\Q] \le [K:\Q] \cdot |\GL_{2a}(\Z/N\Z)|$.
+\item For any principal polarization $\lambda$ on $P^3_{\Kbar}$, every polarized automorphism of $(P^3_{\Kbar}, \lambda)$ that acts trivially on $P^3[3]$ is the identity.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Suppose $M \in \GL_m(\Z)$ has finite order, $M \equiv I \pmod{3}$, and $M \neq I$.
+Passing to a power of $M$, we may assume $M$ has prime order $q$.
+Write $M = I + 3^s V$ with $s \ge 1$ and $V \in \Mat_m(\Z)$ nonzero modulo $3$.
+Expanding by the binomial theorem gives
+\[
+I = M^q = I + q 3^s V + \sum_{j=2}^q \binom{q}{j} 3^{js} V^j.
+\]
+If $q \neq 3$, then every term with $j \ge 2$ is divisible by $3^{2s}$, whereas $q 3^s V \not\equiv 0 \pmod{3^{s+1}}$, a contradiction.
+If $q = 3$, then $M^3 - I = 3^{s+1} V + 3^{2s+1} V^2 + 3^{3s} V^3$; since $s \ge 1$, both $2s + 1 \ge s + 2$ and $3s \ge s + 2$, whereas $3^{s+1} V \not\equiv 0 \pmod{3^{s+2}}$, again a contradiction.
+Hence $M = I$.
+
+Now let $P/K$ be a principally polarized $a$-fold and $L = K(P[N])$ with $N = 3^t \ge 3$.
+(1) The free abelian group $E_{\mathrm{geom}} = \End_{\Kbar}(P)$ (of rank $s$, say) admits a finite $\Z$-basis, each element of which is defined over a finite extension of $K$, so $\Gal(\Kbar/K)$ acts on $E_{\mathrm{geom}}$ through a finite quotient, hence via a finite subgroup of $\Aut_{\Z}(E_{\mathrm{geom}}) \cong \GL_s(\Z)$.
+An endomorphism $\phi \in E_{\mathrm{geom}}$ vanishing on $P[3]$ factors through multiplication by $3$ on $P$, so $\phi \in 3 E_{\mathrm{geom}}$; thus restriction to $P[3]$ induces an injection $E_{\mathrm{geom}}/3 E_{\mathrm{geom}} \hookrightarrow \End(P[3])$.
+Since $\Gal(\Kbar/L)$ fixes $P[3]$ pointwise, it acts trivially on $E_{\mathrm{geom}}/3 E_{\mathrm{geom}}$.
+By the first part of the lemma, $\Gal(\Kbar/L)$ acts trivially on $E_{\mathrm{geom}}$, so every element of $\End_{\Kbar}(P)$ is defined over $L$.
+
+(2) Nondegeneracy of the alternating Weil pairing $e_{\lambda_P, N} \colon P[N] \times P[N] \to \mu_N$ implies that $\zeta_N \in L$, so $k_0 \subseteq L$.
+Since $\Gal(L/K)$ injects into $\Aut(P[N]) \cong \GL_{2a}(\Z/N\Z)$, we have $[L:\Q] = [K:\Q] [L:K] \le [K:\Q] \cdot |\GL_{2a}(\Z/N\Z)|$.
+
+(3) The group of polarized automorphisms of $(P^3_{\Kbar}, \lambda)$ embeds into the group of integral isometries of the positive-definite real homology metric induced by $\lambda$ on $H_1(P^3(\C), \Z) \cong \Z^{6a}$, and is therefore finite.
+Any polarized automorphism acting trivially on $P^3[3] \cong H_1(P^3(\C), \Z)/3 H_1(P^3(\C), \Z)$ induces a finite-order matrix in $\GL_{6a}(\Z)$ congruent to $I \pmod{3}$, which must be $I$ by the first part of the lemma.
+\end{proof}
+
+\begin{proposition}[Uniform discriminant bound for principally polarized varieties]\label{prop:ppav-uniform}
+Assume Conjecture~\ref{conj:wbl}.
+For every pair of positive integers $a$ and $d$, there exists a constant $B(a, d)$ such that for every principally polarized abelian variety $P$ of dimension $a$ over a number field $K$ with $[K:\Q] \le d$ and every intermediate field $K \subseteq F \subseteq \Kbar$,
+\[
+\delta(P/F) \le B(a, d).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $h = 3a$ and choose a power $N = 3^t$ of $3$ with $N > 36a = 12h$.
+Put $d_0 = d \cdot |\GL_{2a}(\Z/N\Z)|$, and let $C = C(3a, N, d_0)$ be the uniform bound from Corollary~\ref{cor:uniform-siegel}.
+
+Let $P/K$ be any principally polarized $a$-fold with $[K:\Q] \le d$, and let $K \subseteq F \subseteq \Kbar$ be any intermediate field (including the endpoints $F = K$ and $F = \Kbar$).
+Put $L = K(P[N])$.
+By Lemma~\ref{lem:mod3-rigidity}(1)--(2), we have $k_0 \subseteq L$, $[L:\Q] \le d_0$, and every geometric endomorphism of $P$ is defined over $L$.
+In particular, every principal polarization representative $\mu H$ ($H \in \Mat_3(\End_F(P))$) counted by $U(P/F)$ is defined over $L$, since both the product polarization $\mu$ and all entries of $H$ are defined over $L$.
+
+Fix a symplectic level-$N$ marking $\alpha \colon (\Z/N\Z)^{6a} \xrightarrow{\sim} P^3[N]$ for the product polarization $\mu$ over $L$ (which exists because $P^3[N] = P[N]^3$ is rational over $L$ and $\zeta_N \in L$).
+For each class in $U(P/F)$, pick a representative $\mu H$ together with its $3$-adic local isometry $S_3 \in \GL_3(\End_F(P) \otimes_{\Z} \Z_3)$ satisfying $H = S_3^* S_3$.
+Since $N$ is a power of $3$, we may lift the reductions modulo $N$ of $S_3$ and $S_3^{-1}$ entrywise to matrices $X_H, Y_H \in \Mat_3(\End_F(P))$.
+Because $X_H Y_H - I$ and $Y_H X_H - I$ lie in $N \Mat_3(\End_F(P))$, their restrictions to $N$-torsion define mutually inverse automorphisms $\sigma_H, \sigma_H^{-1} \in \Aut(P^3[N])$ that are defined over both $F$ and $L$ (as $\End_F(P) \subseteq \End_{\Kbar}(P) = \End_L(P)$).
+By functoriality of the Weil pairing and the definition of the Rosati adjoint, for all $x, y \in P^3[N]$,
+\[
+e_{\mu H, N}(x, y) = e_{\mu, N}(x, H y) = e_{\mu, N}\bigl(x, X_H^* X_H y\bigr) = e_{\mu, N}(\sigma_H x, \sigma_H y),
+\]
+because $H - X_H^* X_H \in N \Mat_3(\End_F(P))$.
+Consequently, $\alpha_H := \sigma_H^{-1} \circ \alpha$ is a symplectic level-$N$ marking for $(P^3, \mu H)$ over $L$, defining an $L$-rational point
+\[
+[(P^3, \mu H, \alpha_H)] \in \Acal_{3a}(N)(L).
+\]
+
+We claim that distinct $\Aut_F(P^3)$-equivalence classes in $U(P/F)$ map to distinct points of $\Acal_{3a}(N)(L)$.
+Suppose two representatives $\mu H_1$ and $\mu H_2$ (with induced mod-$N$ automorphisms $\sigma_1, \sigma_2 \in \Aut(P^3[N])$ realized by $X_1, Y_1$ and $X_2, Y_2$ in $\Mat_3(\End_F(P))$) define the same point of $\Acal_{3a}(N)(L)$.
+Then there exists a geometric polarized isomorphism $f \colon (P^3_{\Kbar}, \mu H_1) \xrightarrow{\sim} (P^3_{\Kbar}, \mu H_2)$ intertwining the markings:
+\[
+f \circ \sigma_1^{-1} \circ \alpha = \sigma_2^{-1} \circ \alpha \qquad \text{on } (\Z/N\Z)^{6a}.
+\]
+Thus on $P^3[N]$, $f$ coincides with $\sigma_2^{-1} \circ \sigma_1$, which is the restriction of the integral matrix $Y_2 X_1 \in \Mat_3(\End_F(P))$.
+Even though $\alpha$ need not be defined over $F$, the matrix $Y_2 X_1$ has entries in $\End_F(P)$, so the action of $f$ on $P^3[N]$ commutes with $\Gal(\Kbar/F)$.
+For every $\tau \in \Gal(\Kbar/F)$, the Galois conjugate $f^\tau$ is again a geometric polarized isomorphism $(P^3_{\Kbar}, \mu H_1) \xrightarrow{\sim} (P^3_{\Kbar}, \mu H_2)$ inducing the same map on $P^3[N]$.
+Hence $f^{-1} f^\tau$ is a polarized automorphism of $(P^3_{\Kbar}, \mu H_1)$ acting trivially on $P^3[N]$ and in particular on $P^3[3]$.
+By Lemma~\ref{lem:mod3-rigidity}(3), $f^\tau = f$ for every $\tau \in \Gal(\Kbar/F)$, so $f$ descends to an $F$-isomorphism in $\Aut_F(P^3)$ (Figure~\ref{fig:descent}, shown for the application $a = 8g$ in Section~\ref{sec:removal}).
+
+Therefore $U(P/F) \le \#\Acal_{3a}(N)(L) \le C$.
+Since $1 \le U(P/F) \le C$ (so $4C^2 - 1 \ge 3$) and $1 \le r = \rank_{\Z}\End_F(P) \le 2a^2$, the lower bound of Theorem~\ref{thm:cube} yields
+\[
+\delta(P/F) \le (2a)^r (4 C^2 - 1)^{r(r-1)}
+\le (2a)^{2a^2} (4 C^2 - 1)^{2a^2(2a^2 - 1)} =: B(a, d),
+\]
+which depends only on $a$ and $d$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm, y=1cm, font=\footnotesize, >=Stealth]
+  \node[draw=black!75, rounded corners=2pt, fill=unknownFill, minimum width=2.5cm, minimum height=0.95cm, inner sep=3.5pt, align=center] (A) at (0.0, 2.55)
+    {$A/K$\\[-1pt]{\scriptsize arbitrary, $\dim = g$}};
+
+  \node[draw=black!75, rounded corners=2pt, fill=provedPriorFill, minimum width=2.8cm, minimum height=0.95cm, inner sep=3.5pt, align=center] (P) at (5.9, 2.55)
+    {$P = (A \times A^\vee)^4$\\[-1pt]{\scriptsize princ.\ pol./$\,K$, $\dim = 8g$}};
+
+  \node[draw=provedNew, thick, rounded corners=2pt, fill=provedNewFill!75, minimum width=3.1cm, minimum height=0.95cm, inner sep=3.5pt, align=center] (P3) at (12.2, 2.55)
+    {$(P^3, \mu H)$\\[-1pt]{\scriptsize $U(P/F)$ classes, $\dim = 24g$}};
+
+  \node[draw=accentBlue, thick, rounded corners=2pt, fill=accentBlue!12, minimum width=2.9cm, minimum height=0.95cm, inner sep=3.5pt, align=center] (M) at (12.2, 0.0)
+    {$\Acal_{24g}(N)(L)$\\[-1pt]{\tiny $N=3^t>288g$, $L=K(P[N])$}};
+
+  \node[draw=provedNew, thick, rounded corners=2pt, fill=provedNewFill!45, minimum width=2.6cm, minimum height=0.95cm, inner sep=3.5pt, align=center] (B) at (5.9, 0.0)
+    {$U(P/F) \le C$\\[-1pt]{\tiny Prop.~\ref{prop:ppav-uniform} (weak BL)}};
+
+  \node[draw=provedNew, thick, rounded corners=2pt, fill=provedNewFill!85, minimum width=2.4cm, minimum height=0.95cm, inner sep=3.5pt, align=center] (D) at (0.0, 0.0)
+    {$\delta(A/F) \le B(8g,d)$\\[-1pt]{\tiny finitely many $\End_F(A)$}};
+
+  \draw[->, thick] (A.east) -- node[above, font=\scriptsize] {Zarhin~\cite{Zar23}} (P.west);
+  \draw[->, thick] (P.east) -- node[above, font=\scriptsize] {Cube~\eqref{eq:genus-def}} (P3.west);
+
+  \draw[->, thick, accentBlue] (P3.south) --
+    node[left, font=\scriptsize, text=accentBlue, align=right, xshift=-2pt] {$\alpha_H = \sigma_H^{-1}\alpha$\\[-1pt]$e_{\mu H,N}(x,y)=e_{\mu,N}(\sigma_H x,\sigma_H y)$}
+    (M.north);
+
+  \draw[->, thick, accentBlue, dashed] (M.west) --
+    node[above, font=\scriptsize, text=accentBlue] {level-$3$ descent}
+    node[below, font=\scriptsize, text=accentBlue] {$f|_{P^3[N]} = Y_2 X_1$}
+    (B.east);
+
+  \draw[->, thick, provedNew] (B.west) --
+    node[above, font=\scriptsize, text=provedNew!80!black, align=center] {Thm.~\ref{thm:cube}\\[-1pt]+ trace split}
+    node[below, font=\scriptsize, text=provedNew!80!black] {$\delta(A/F) \mid \delta(P/F)$}
+    (D.east);
+\end{tikzpicture}
+\caption{Overview of the deduction of Theorem~\ref{thm:coleman} in Sections~\ref{sec:moduli}--\ref{sec:removal} (applying Proposition~\ref{prop:ppav-uniform} with $a = 8g$).
+Zarhin's trick produces a principally polarized $8g$-fold $P/K$; the cube $P^3$ places all $U(P/F)$ product-genus polarization classes on the fixed Siegel moduli space $\Acal_{24g}(N)$ over $L = K(P[N])$ via the $3$-adic local marking transport $\alpha_H = \sigma_H^{-1}\alpha$.
+Level-$3$ rigidity descends any marking-preserving polarized isomorphism $f$ to $F$, yielding $U(P/F) \le \#\Acal_{24g}(N)(L) \le C$, while Theorem~\ref{thm:cube} and orthogonal trace splitting give $\delta(A/F) \mid \delta(P/F) \le B(8g,d)$.}
+\label{fig:descent}
+\end{figure}
+
+\section{Removal of the polarization and ring finiteness}\label{sec:removal}
+
+To pass from principally polarized abelian varieties to arbitrary abelian varieties and deduce finiteness of isomorphism classes of integral endomorphism rings, we combine Zarhin's quaternion trick with an orthogonal trace splitting.
+
+\begin{proof}[Proof of Theorem~\ref{thm:coleman}]
+Let $A$ be an arbitrary abelian variety of dimension $g \ge 1$ over a number field $K$ with $[K:\Q] \le d$, and let $F$ denote either $K$ or $\Kbar$.
+By Zarhin's trick over $K$ (see~\cite[Theorem~1.1(ii), with endomorphism order $\Z$]{Zar23}), the abelian variety
+\[
+P = (A \times A^\vee)^4
+\]
+of dimension $a = 8g$ admits a principal polarization defined over $K$.
+(The Siegel moduli space invoked by Proposition~\ref{prop:ppav-uniform} therefore parametrizes abelian varieties of dimension $h = 3a = 24g$ at one fixed power-of-$3$ level $N > 288g$, as in Figure~\ref{fig:descent}.)
+By Proposition~\ref{prop:ppav-uniform}, $\delta(P/F) \le B(8g, d)$.
+
+Let $e \in \End_F(P)$ be the idempotent projecting $P = (A \times A^\vee)^4$ onto its first $A$-factor and embedding it back into the first coordinate.
+Consider the $\Z$-linear idempotent operator $\Phi \colon \End_F(P) \to \End_F(P)$ given by $\Phi(x) = exe$.
+Equip $\End_F(P)$ with the ordinary homology trace pairing $\langle x, y \rangle = \tr_P(xy)$, where $\tr_P$ is the trace on $H_1(P(\C), \Q)$.
+By cyclicity of the trace, for all $x, y \in \End_F(P)$ we have
+\[
+\langle \Phi(x), y \rangle = \tr_P(exey) = \tr_P(x e y e) = \langle x, \Phi(y) \rangle,
+\]
+so $\Phi$ is self-adjoint with respect to $\langle \cdot, \cdot \rangle$ (with no assumption that $e$ is fixed by the Rosati involution of $P$).
+Since $\Phi^2 = \Phi$ is an integral idempotent, $\End_F(P)$ decomposes over $\Z$ as the orthogonal direct sum
+\[
+\End_F(P) = \operatorname{im}(\Phi) \oplus \ker(\Phi),
+\]
+where $\operatorname{im}(\Phi) = e \End_F(P) e$ is canonically identified with $\End_F(A)$.
+Specifically, identifying each $u \in \End_F(A)$ with the endomorphism $\iota(u) \in e \End_F(P) e$ that acts as $u$ on the first $A$-factor and as $0$ on the complementary direct summand of $P$, we have $\tr_P(\iota(u)\iota(v)) = \tr_A(uv)$ with multiplicity one for all $u, v \in \End_F(A)$.
+
+By~\cite[Lemma~3.1]{OSZ21}, the ordinary trace pairings on $\End_F(P)$ and $\End_F(A)$ are nondegenerate, so the orthogonal direct sum decomposition yields
+\[
+\delta(P/F) = \delta(A/F) \cdot \bigl|\det\bigl(\langle \cdot, \cdot \rangle|_{\ker(\Phi)}\bigr)\bigr|.
+\]
+Since $|\det(\langle \cdot, \cdot \rangle|_{\ker(\Phi)})|$ is a positive integer, $\delta(A/F)$ divides $\delta(P/F)$, and hence
+\[
+\delta(A/F) \le \delta(P/F) \le B(8g, d).
+\]
+By comparison between singular homology $H_1(A(\C), \Q)$ and the rational $\ell$-adic Tate module $V_\ell(A)$, our invariant $\delta(A/F)$ coincides with the absolute discriminant $|\delta_A|$ of the trace pairing $\operatorname{Tr}_A(xy)$ in~\cite[\S3, Proposition~3.2(iii)]{OSZ21}.
+By~\cite[Proposition~3.2 and the proof of Theorem~3.4]{OSZ21}, because both $\End_{\Kbar}(A)$ and $\End_K(A)$ are $\Z$-orders of bounded rank $r \le 2g^2$ in semisimple $\Q$-algebras, a uniform bound on $|\delta_A|$ bounds the discriminants of their rational centers, ramified primes of simple factors, and indices in maximal orders, yielding only finitely many isomorphism classes of integral rings for both $\End_{\Kbar}(A)$ and $\End_K(A)$.
+This completes the proof of Theorem~\ref{thm:coleman}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:cube} converts a large endomorphism discriminant into polynomially many polarization classes inside the product genus of $P^3$ (taking $P = A$ when $A$ is principally polarized, or $P = (A \times A^\vee)^4$ by Zarhin's trick), which then map injectively into $\Acal_{3g}(N)(L)$ (respectively $\Acal_{24g}(N)(L)$) over one bounded-degree torsion field $L$.
+While this settles the qualitative deduction of Coleman's conjecture from Conjecture~\ref{conj:wbl} in every dimension, three natural quantitative and structural questions remain open.
+
+First, the exponents in~\eqref{eq:cube-bounds} come from successive-minima gaps and Frobenius ball packing on $E^3$ and are far from sharp.
+Determining the true asymptotic growth rates of $\pi_F(A^3)$ and $U(A/F)$ would clarify the geometry of polarization genera on powers of abelian varieties:
+
+\openqhead{7.1}{Sharp polynomial exponents on the cube}
+For fixed dimension $g \ge 1$ and endomorphism rank $r \ge 2$ (or fixed Albert type of $D = E \otimes \Q$) admitting unbounded discriminant, what are the largest $\alpha(g,r)$ and smallest $\beta(g,r)$ such that
+\[
+\delta(A/F)^{\alpha(g,r) - o(1)} \ll_g \pi_F(A^3) \ll_g \delta(A/F)^{\beta(g,r) + o(1)}
+\]
+as $\delta(A/F) \to \infty$ (and similarly for $U(A/F)$) over principally polarized abelian $g$-folds $A/F$ with $F \subseteq \C$?
+
+Second, our scalar Gram construction in Lemma~\ref{lem:scalar-W} uses the third power $A^3$ to accommodate an isotropic direction, a complementary unit $u$ modulo $m^3$, and an arbitrary endomorphism $z \in E$ regardless of its Rosati symmetry (covering in particular real multiplication, where $z^* = z$).
+On the first power $A$, a principally polarized elliptic curve has $\pi_F(A) = 1$ regardless of its CM discriminant, so some power is necessary.
+Whether the square $A^2$ already controls arbitrary endomorphism rings in higher dimension leads directly to our second question:
+
+\openqhead{7.2}{Minimal power controlling the endomorphism discriminant}
+For fixed $g \ge 2$, do there exist constants $c_g, \alpha_g > 0$ such that $\pi_F(A^2) \ge c_g \delta(A/F)^{\alpha_g}$ for every principally polarized abelian $g$-fold over $F \subseteq \C$ (including totally real and noncommutative endomorphism rings), or does the square $A^2$ fail to admit such a polynomial lower bound in general?
+
+Finally, Theorem~\ref{thm:coleman} is ineffective solely because Lemma~\ref{lem:uniform-fields} inherits ineffectiveness from Conjecture~\ref{conj:wbl} via~\cite[Theorem~1.7]{AV96}; Theorem~\ref{thm:cube} converts any effective bound on $\#\Acal_{24g}(N)(L)$ directly into an explicit bound on $\delta(A/F)$ and, via~\cite[Theorem~1.1]{Rem18}, into explicit uniform bounds on torsion and minimal isogeny degrees.
+Seeking both effectivity and a smaller moduli dimension motivates our third question:
+
+\openqhead{7.3}{Effectivity and lowering the moduli dimension}
+Can one obtain effective degree-uniform bounds on $\#\Acal_h(N)(L)$ (or directly on $\delta(A/F)$) from an effective height hypothesis such as truncated Vojta's conjecture, and can one eliminate the factor of $8$ in the moduli dimension $h = 24g$ arising from Zarhin's trick on non-principally polarized abelian varieties?
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{BBDU26}
+\raggedright
+
+\bibitem[Abr97]{Abr97}
+D.~Abramovich,
+\emph{A high fibered power of a family of varieties of general type dominates a variety of general type},
+Invent.\ Math.\ \textbf{128} (1997), no.~3, 481--494,
+\href{https://arxiv.org/abs/alg-geom/9604024}{arXiv:alg-geom/9604024}
+
+\bibitem[AVA18]{AVA18}
+D.~Abramovich and A.~V\'arilly-Alvarado,
+\emph{Level structures on abelian varieties, Kodaira dimensions, and Lang's conjecture},
+Adv.\ Math.\ \textbf{329} (2018), 523--540.
+
+\bibitem[AV96]{AV96}
+D.~Abramovich and J.~F.~Voloch,
+\emph{Lang's conjectures, fibered powers, and uniformity},
+New York J.\ Math.\ \textbf{2} (1996), 20--34,
+\url{https://nyjm.albany.edu/j/1996/Abramovich-Voloch.pdf}
+
+\bibitem[BBDU26]{BBDU26}
+G.~Baldi, G.~Binyamini, C.~Daw, and D.~Urbanik,
+\emph{On the likelihood of likely intersections},
+preprint (2026),
+\href{https://arxiv.org/abs/2612.07478}{arXiv:2612.07478}
+
+\bibitem[Bre22]{Bre22}
+G.~Bresciani,
+\emph{On the Bombieri--Lang conjecture over finitely generated fields},
+Algebra Number Theory \textbf{16} (2022), no.~10, 2409--2414,
+\href{https://arxiv.org/abs/2012.15765}{arXiv:2012.15765}
+
+\bibitem[BFGR06]{BFGR06}
+N.~Bruin, E.~V.~Flynn, J.~Gonz\'alez, and V.~Rotger,
+\emph{On finiteness conjectures for endomorphism algebras of abelian surfaces},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{141} (2006), no.~3, 383--408.
+
+\bibitem[Bru20]{Bru20}
+Y.~Brunebarbe,
+\emph{A strong hyperbolicity property of locally symmetric varieties},
+Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{53} (2020), no.~6, 1545--1560,
+\href{https://arxiv.org/abs/1606.03972}{arXiv:1606.03972}
+
+\bibitem[CT13]{CT13}
+A.~Cadoret and A.~Tamagawa,
+\emph{A uniform open image theorem for $\ell$-adic representations, II},
+Duke Math.\ J.\ \textbf{162} (2013), no.~12, 2301--2344.
+
+\bibitem[CHM97]{CHM97}
+L.~Caporaso, J.~Harris, and B.~Mazur,
+\emph{Uniformity of rational points},
+J.\ Amer.\ Math.\ Soc.\ \textbf{10} (1997), no.~1, 1--35.
+
+\bibitem[DO25]{DO25}
+C.~Daw and M.~Orr,
+\emph{The large Galois orbits conjecture under multiplicative degeneration},
+preprint (2023; v2, 2025),
+\href{https://arxiv.org/abs/2306.13463}{arXiv:2306.13463}
+
+\bibitem[FG26]{FG26}
+F.~Fit\'e and P.~Goodman,
+\emph{Abelian threefolds with imaginary multiplication},
+J.\ Lond.\ Math.\ Soc.\ (2) \textbf{114} (2026), no.~1,
+\href{https://arxiv.org/abs/2504.03860}{arXiv:2504.03860}
+
+\bibitem[FG20]{FG20}
+F.~Fit\'e and X.~Guitart,
+\emph{Endomorphism algebras of geometrically split abelian surfaces over $\Q$},
+Algebra Number Theory \textbf{14} (2020), no.~6, 1399--1421,
+\href{https://arxiv.org/abs/1807.10010}{arXiv:1807.10010}
+
+\bibitem[GR14]{GR14}
+\'E.~Gaudron and G.~R\'emond,
+\emph{Polarisations et isog\'enies},
+Duke Math.\ J.\ \textbf{163} (2014), no.~11, 2057--2108.
+
+\bibitem[HN65]{HN65}
+T.~Hayashida and M.~Nishi,
+\emph{Existence of curves of genus two on a product of two elliptic curves},
+J.\ Math.\ Soc.\ Japan \textbf{17} (1965), 1--16.
+
+\bibitem[IKO86]{IKO86}
+T.~Ibukiyama, T.~Katsura, and F.~Oort,
+\emph{Supersingular curves of genus two and class numbers},
+Compos.\ Math.\ \textbf{57} (1986), no.~2, 127--152.
+
+\bibitem[Kan11]{Kan11}
+E.~Kani,
+\emph{Products of CM elliptic curves},
+Collect.\ Math.\ \textbf{62} (2011), no.~3, 297--339.
+
+\bibitem[Lan87]{Lan87}
+H.~Lange,
+\emph{Abelian varieties with several principal polarizations},
+Duke Math.\ J.\ \textbf{55} (1987), no.~3, 617--628.
+
+\bibitem[MW94]{MW94}
+D.~W.~Masser and G.~W\"ustholz,
+\emph{Endomorphism estimates for abelian varieties},
+Math.\ Z.\ \textbf{215} (1994), no.~4, 641--653.
+
+\bibitem[NN81]{NN81}
+M.~S.~Narasimhan and M.~V.~Nori,
+\emph{Polarisations on an abelian variety},
+Proc.\ Indian Acad.\ Sci.\ Math.\ Sci.\ \textbf{90} (1981), no.~2, 125--128.
+
+\bibitem[OAI26]{OAI26}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+preprint, December~11, 2026,
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}
+
+\bibitem[OS18]{OS18}
+M.~Orr and A.~N.~Skorobogatov,
+\emph{Finiteness theorems for K3 surfaces and abelian varieties of CM type},
+Compos.\ Math.\ \textbf{154} (2018), no.~8, 1571--1592.
+
+\bibitem[OSZ21]{OSZ21}
+M.~Orr, A.~N.~Skorobogatov, and Yu.~G.~Zarhin,
+\emph{On uniformity conjectures for abelian varieties and K3 surfaces},
+Amer.\ J.\ Math.\ \textbf{143} (2021), no.~6, 1665--1702,
+\href{https://arxiv.org/abs/1809.01440}{arXiv:1809.01440}
+
+\bibitem[R\'em18]{Rem18}
+G.~R\'emond,
+\emph{Conjectures uniformes sur les vari\'et\'es ab\'eliennes},
+Q.\ J.\ Math.\ \textbf{69} (2018), no.~2, 459--486.
+
+\bibitem[RS14]{RS14}
+J.~Rosen and A.~Shnidman,
+\emph{N\'eron--Severi groups of product abelian surfaces},
+preprint (2014),
+\href{https://arxiv.org/abs/1402.2233}{arXiv:1402.2233}
+
+\bibitem[Rot03]{Rot03}
+V.~Rotger,
+\emph{Quaternions, polarizations and class numbers},
+J.\ Reine Angew.\ Math.\ \textbf{561} (2003), 177--197,
+\href{https://arxiv.org/abs/math/0211120}{arXiv:math/0211120}
+
+\bibitem[Sha96]{Sha96}
+I.~R.~Shafarevich,
+\emph{On the arithmetic of singular K3-surfaces},
+in \emph{Algebra and Analysis (Kazan, 1994)}, de Gruyter, Berlin, 1996, pp.~103--108.
+
+\bibitem[Sil92]{Sil92}
+A.~Silverberg,
+\emph{Fields of definition for homomorphisms of abelian varieties},
+J.\ Pure Appl.\ Algebra \textbf{77} (1992), no.~3, 253--262.
+
+\bibitem[\c{T}ur26]{Tur26}
+G.~C.~\c{T}urca\c{s},
+\emph{On Serre's uniformity question and the Bombieri--Lang conjecture},
+preprint (2026),
+\href{https://arxiv.org/abs/2612.13015}{arXiv:2612.13015}
+
+\bibitem[Zar23]{Zar23}
+Yu.~G.~Zarhin,
+\emph{Abelian varieties, quaternion trick and endomorphisms},
+in \emph{Birational Geometry, K\"ahler--Einstein Metrics and Degenerations},
+Springer Proc.\ Math.\ Stat., vol.~409, Springer, Cham, 2023, pp.~857--864,
+\href{https://arxiv.org/abs/2010.07995}{arXiv:2010.07995}
+
+\end{thebibliography}
+
+\end{document}
