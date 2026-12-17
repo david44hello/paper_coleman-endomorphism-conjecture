@@ -1,0 +1,18 @@
+claim_id	paper_ref	tex_lines	lean_declaration	status	assumptions_note
+C00	Non-vacuity witness	193-201	ColemanCube.nonempty_rosatiEndOrder	PROVED	Pure Mathlib (3 standard axioms); explicit E = Z witness for every g >= 1
+C01	Lemma 2.1 (lem:det-beta)	347-356	ColemanCube.lemma_2_1_det_beta	PROVED	Pure Mathlib (3 standard axioms) on RosatiEndOrder g
+C02	Lemma 2.2 (lem:short-basis)	360-404	ColemanCube.lemma_2_2_short_basis	PROVED	Pure Mathlib (3 standard axioms); Euclidean HKZ reduction via Schur complement
+C03	Lemma 2.3 (lem:gram-determines)	408-437	ColemanCube.lemma_2_3_gram_determines	PROVED	Pure Mathlib (3 standard axioms)
+C04	Lemma 3.1 (lem:scalar-W)	495-537	ColemanCube.lemma_3_1_scalar_W	PROVED	Pure Mathlib (3 standard axioms); F_p pigeonhole + Hensel lift mod p^(3e) + CRT
+C05	Proposition 3.2 (prop:construct-Hm)	541-616	ColemanCube.prop_3_2_construct_Hm	PROVED	Pure Mathlib (3 standard axioms); unipotent shear + odd-prime p-adic square root in Z_p tensor E
+C06	Lemma 4.1 (lem:gap-traps)	636-672	ColemanCube.lemma_4_1_gap_traps	PROVED	Pure Mathlib (3 standard axioms); Rosati-norm gap traps G(S^3) = S^3
+C07	Lemma 4.2 (lem:cm-formula)	745-787	ColemanCube.lemma_4_2_cm_formula	PROVED	Pure Mathlib (3 standard axioms); explicit index c_m = [O^2 : R_m] / m^i
+C08	Lemma 4.3 (lem:valuation-growth)	789-836	ColemanCube.lemma_4_3_valuation_growth	PROVED	Pure Mathlib (3 standard axioms); strict p-adic valuation growth and coprime multiplicativity
+C09	Theorem 1.3 (thm:cube)	214-223	ColemanCube.theorem_1_3_cube_bounds	PROVED	Pure Mathlib (3 standard axioms) on RosatiEndOrder g; two-sided polynomial bounds + finiteness of PolClass
+C10	Lemma 5.1 (lem:uniform-fields)	871-889	ColemanCube.lemma_5_1_uniform_fields	PROVED GIVEN WeakBombieriLang, CitedUniformityInput ([AV96, Abr97, Bre22], refereed), ArithmeticGeomContext	Explicit named hypotheses; applies ArithmeticGeomContext smooth-model and singular-locus reduction fields by cases (exact relative degree e)
+C11	Corollary 5.2 (cor:uniform-siegel)	891-903	ColemanCube.cor_5_2_uniform_siegel	PROVED GIVEN WeakBombieriLang, CitedUniformityInput ([AV96, Abr97, Bre22], refereed), CitedBrunebarbe ([Bru20], refereed), ArithmeticGeomContext	Explicit named hypotheses; uniform max over relative degrees proved in Lean
+C12	Lemma 5.3 matrix core (lem:mod3-rigidity)	910-931	ColemanCube.lemma_5_3_gl_int_mod3_rigidity	PROVED	Pure Mathlib (3 standard axioms); Minkowski/Serre GL_m(Z) mod-3 rigidity
+C13	Lemma 5.3(1)-(3) (lem:mod3-rigidity)	913-944	ColemanCube.lemma_5_3_mod3_rigidity_av	PROVED GIVEN ArithmeticGeomContext	Applies pure-Mathlib lemma_5_3_gl_int_mod3_rigidity to Galois action and polarized automorphisms
+C14	Proposition 5.4 (prop:ppav-uniform)	946-996	ColemanCube.prop_5_4_ppav_uniform	PROVED GIVEN WeakBombieriLang, CitedUniformityInput ([AV96, Abr97, Bre22], refereed), CitedBrunebarbe ([Bru20], refereed), ArithmeticGeomContext	Proves 3-adic lift mod 3^t, marking transport, Weil pairing compatibility, mod-3 Galois descent, injectivity, and Theorem 1.3 application
+C15	Section 6 trace splitting	1056-1078	ColemanCube.orthogonal_trace_splitting_dvd	PROVED	Pure Mathlib (3 standard axioms); orthogonal direct sum R = im(Phi) + ker(Phi) via non-unital corner embedding
+C16	Theorem 1.2 (thm:coleman)	183-187	ColemanCube.theorem_1_2_coleman	PROVED GIVEN WeakBombieriLang, CitedUniformityInput ([AV96, Abr97, Bre22], refereed), CitedBrunebarbe ([Bru20], refereed), CitedZarhinTrick ([Zar23], refereed), CitedOSZRingFiniteness ([OSZ21], refereed), ArithmeticGeomContext	Combines Zarhin's trick, Prop 5.4, pure-Mathlib orthogonal trace splitting, and OSZ21 ring finiteness for both End_{Kbar}(A) and End_K(A)

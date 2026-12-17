@@ -1,0 +1,7 @@
+step_id	paper_ref	tex_lines	lean_declaration	route_note
+S01	Section 2 HKZ short basis	368-404	ColemanCube.hkz_cholesky_reduction	Pure-matrix Schur-complement Cholesky induction on positive-definite real forms
+S02	Section 2 upper bound packing	439-463	ColemanCube.theorem_1_3_upper_proved	Exact modular reduction mod (1 + 2 C_0^2) on E (same bound (1 + 2 C_0^2)^(r b(b+1)/2), avoiding Euclidean ball volumes)
+S03	Section 3 H_m invertibility	589-592	ColemanCube.prop_3_2_construct_Hm	Explicit integral inverse via inverse scalar form mod m^3 + convergent l-adic power series square root in Z_l tensor E
+S04	Section 4 relative covolume	620-634	ColemanCube.relCovolume	Exact rational subgroup index [O_i^3 : m Lambda_m] / m^(3i) (rational S_i^3-isometry invariance in Lemma 4.1; unimodular W action in Lemma 4.2)
+S05	Section 5 3-adic lift & descent	963-988	ColemanCube.prop_5_4_ppav_uniform	Explicit lifting via PadicInt.toZModPow, Weil pairing adjoint transport, and mod-3 Galois descent
+S06	Section 6 trace splitting	1056-1078	ColemanCube.orthogonal_trace_splitting_dvd	Explicit free Z-module direct sum decomposition via non-unital corner embedding

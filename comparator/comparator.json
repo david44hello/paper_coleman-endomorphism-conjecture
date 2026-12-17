@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "ColemanCube",
+  "theorem_names": [
+    "ColemanCube.nonempty_rosatiEndOrder",
+    "ColemanCube.lemma_2_1_det_beta",
+    "ColemanCube.lemma_2_2_short_basis",
+    "ColemanCube.lemma_2_3_gram_determines",
+    "ColemanCube.lemma_3_1_scalar_W",
+    "ColemanCube.prop_3_2_construct_Hm",
+    "ColemanCube.lemma_4_1_gap_traps",
+    "ColemanCube.lemma_4_2_cm_formula",
+    "ColemanCube.lemma_4_3_valuation_growth",
+    "ColemanCube.theorem_1_3_cube_bounds",
+    "ColemanCube.lemma_5_1_uniform_fields",
+    "ColemanCube.cor_5_2_uniform_siegel",
+    "ColemanCube.lemma_5_3_gl_int_mod3_rigidity",
+    "ColemanCube.lemma_5_3_mod3_rigidity_av",
+    "ColemanCube.prop_5_4_ppav_uniform",
+    "ColemanCube.orthogonal_trace_splitting_dvd",
+    "ColemanCube.theorem_1_2_coleman"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

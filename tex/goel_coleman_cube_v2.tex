@@ -37,6 +37,8 @@
   \medskip\noindent\textbf{Open Question #1 (#2).}\par\nopagebreak\smallskip\noindent
 }
 
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
+
 \DeclareMathOperator{\GL}{GL}
 \DeclareMathOperator{\SL}{SL}
 \DeclareMathOperator{\Mat}{Mat}
@@ -85,13 +87,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 12, 2026. This version: December 12, 2026.
+\footnotesize $\vphantom{1}$First version: December 12, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove that the weak Bombieri--Lang conjecture over number fields implies Coleman's endomorphism conjecture in every dimension: for abelian varieties of bounded dimension over number fields of bounded degree, only finitely many isomorphism classes of integral endomorphism rings occur, both over the ground field and over an algebraic closure. The main unconditional input is a two-sided polynomial comparison in fixed dimension between the endomorphism trace discriminant of a principally polarized abelian variety over a subfield of the complex numbers and the number of inequivalent principal polarizations on its cube. The lower bound already holds within the local isometry genus of the product polarization, without mass formulas, and compatible level structures place all resulting classes on a fixed Siegel moduli space over a common extension of bounded degree.
+We prove that the weak Bombieri--Lang conjecture over number fields implies Coleman's endomorphism conjecture in every dimension: for abelian varieties of bounded dimension over number fields of bounded degree, only finitely many isomorphism classes of integral endomorphism rings occur, both over the ground field and over an algebraic closure. The main unconditional input is a two-sided polynomial comparison in fixed dimension between the endomorphism trace discriminant of a principally polarized abelian variety over a subfield of the complex numbers and the number of inequivalent principal polarizations on its cube. The lower bound already holds within the local isometry genus of the product polarization, without mass formulas, and compatible level structures place all resulting classes on a fixed Siegel moduli space over a common extension of bounded degree. The comparison, in its algebraic matrix form, and the deduction of Coleman's conjecture from explicitly stated inputs are verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\chronitem 2026-12-13, 04:20:19 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_coleman-endomorphism-conjecture}).
+\chronitem 2026-12-13, 04:22:12 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25142582}{doi:10.5281/zenodo.25142582} (latest version at \href{https://doi.org/10.5281/zenodo.25142581}{doi:10.5281/zenodo.25142581}).
+\chronitem 2026-12-13, 04:29:27 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01578v1}{hexagon:2612.01578v1} (published live at 05:16:04 UTC the same day).
+\chronitem 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v2/lean}).
+}
+\footnotetext[2]{Core results of this paper are formalized in Lean~4 (zero custom \mbox{axioms}; checked with \texttt{lake comparator} in paranoid mode, including the \texttt{nanoda} kernel; Lean source: \url{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v2/lean}). Details: 17 statements are formalized. Twelve are proved outright: Theorem~\ref{thm:cube}, Lemmas~\ref{lem:det-beta}--\ref{lem:gram-determines}, Lemma~\ref{lem:scalar-W}, Proposition~\ref{prop:construct-Hm}, Lemmas~\ref{lem:gap-traps}--\ref{lem:valuation-growth}, the matrix statement opening Lemma~\ref{lem:mod3-rigidity}, the orthogonal trace splitting in the proof of Theorem~\ref{thm:coleman}, and a non-emptiness check for the class of orders considered. Those involving $E$ are stated for an abstract order $E$ with a positive Rosati involution, with principal polarizations on $A^3$ encoded as positive self-adjoint units $H \in \Mat_3(E)$ as in Section~\ref{sec:intro}; the standard dictionary between such $H$ and principal polarizations of $A^3$ is not itself formalized. The other five, namely Lemma~\ref{lem:uniform-fields}, Corollary~\ref{cor:uniform-siegel}, parts~(1)--(3) of Lemma~\ref{lem:mod3-rigidity}, Proposition~\ref{prop:ppav-uniform} and Theorem~\ref{thm:coleman}, are proved from explicitly stated hypotheses, each using some of the following: Conjecture~\ref{conj:wbl}; Lean statements of the cited results of \cite{AV96,Abr97,Bre22}, \cite{Bru20}, \cite{Zar23} and \cite{OSZ21}; and an abstract interface recording standard facts about number fields, algebraic varieties, abelian varieties and their endomorphism rings, Weil pairings, fine Siegel moduli spaces and Galois actions, which are not yet available in Mathlib in the required form.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -176,57 +185,7 @@ For general non-CM varieties, partial results include finiteness of the rational
 Applying the Bombieri--Lang conjecture to Coleman's conjecture faces a structural difficulty: varying the endomorphism ring (for instance across real-multiplication or quaternionic discriminants) sweeps through infinitely many varying endomorphism loci (distinct Shimura subvarieties) in the Siegel moduli space $\Acal_g$, whereas Bombieri--Lang controls rational points on a single fixed variety of general type.
 In this paper we deduce Coleman's endomorphism conjecture in every dimension from the weak Bombieri--Lang conjecture over number fields, extending the conditional-uniformity tradition initiated by Caporaso, Harris, and Mazur~\cite{CHM97}.
 
-\begin{conjecture}[Weak Bombieri--Lang over number fields]\label{conj:wbl}
-For every smooth projective geometrically integral variety $X$ of general type and positive dimension over a number field $k$, the set of rational points $X(k)$ is not Zariski dense in $X$.
-\end{conjecture}
-
-\begin{theorem}\label{thm:coleman}
-Assume Conjecture~\ref{conj:wbl}.
-For each pair of positive integers $g$ and $d$, there are only finitely many isomorphism classes of rings $\End_{\Kbar}(A)$ as $A$ ranges over all abelian varieties of dimension $g$ defined over all number fields $K$ with $[K:\Q] \le d$.
-The same finiteness holds for the rings $\End_K(A)$.
-\end{theorem}
-
-Theorem~\ref{thm:coleman} controls the integral orders $\End_{\Kbar}(A)$ and $\End_K(A)$ (Figure~\ref{fig:overview}), not merely their rational algebras $\End(A)\otimes \Q$ (whose isomorphism classes alone do not bound the indices of integral orders).
-Combined with~\cite[Theorem~1.1]{Rem18} and~\cite[\S1, Theorems~4.1, 4.10, 5.2, and~6.2]{OSZ21}, Theorem~\ref{thm:coleman} shows that Conjecture~\ref{conj:wbl} implies uniform polarization degrees, height-free uniform isogenies, uniform torsion, Shafarevich's conjecture for K3 N\'eron--Severi lattices, V\'arilly-Alvarado's conjecture, and uniform Brauer-group bounds for abelian varieties and K3 surfaces.
-
-Our main unconditional result is a two-sided polynomial comparison between the endomorphism discriminant of a principally polarized abelian variety and the number of inequivalent principal polarizations on its cube.
-Let $A$ be a principally polarized abelian variety of dimension $g \ge 1$ over a subfield $F \subseteq \C$.
-Write $E = \End_F(A)$, $r = \rank_{\Z} E$, and $D = E \otimes_{\Z} \Q$.
-Let $\tr$ denote the trace on $H_1(A(\C), \Q)$, and define $\delta(A/F)$ to be the absolute discriminant of the integral symmetric bilinear pairing $(x,y) \mapsto \tr(xy)$ on $E$:
-\[
-\delta(A/F) = |\det(\tr(e_i e_j))_{1 \le i,j \le r}|
-\]
-for any $\Z$-basis $e_1, \dots, e_r$ of $E$.
-Because $(x,y) \mapsto \tr(xy)$ is generally indefinite, the absolute value is essential.
-This invariant requires no polarization on $A$, and it is independent of the embedding $F \hookrightarrow \C$ because $\tr$ agrees with the trace on a rational $\ell$-adic Tate module~\cite[\S3]{OSZ21}.
-
-By a \emph{polarization over $F$} we mean an $F$-homomorphism to the dual abelian variety geometrically induced by an ample line bundle.
-We count principal polarizations on $A^3$ over $F$ modulo pullback by automorphisms in $\Aut_F(A^3)$, denoting the number of equivalence classes by $\pi_F(A^3)$.
-Let $\mu$ be the product principal polarization on $A^3$, and let $x \mapsto x^*$ be the Rosati involution on $E$ induced by the given principal polarization of $A$, extended to matrices over $E$ or $D$ by combining transpose with entrywise involution.
-Define $U = U(A/F)$ to be the number of equivalence classes of principal polarizations on $A^3$ over $F$ represented by $\mu H$ (with $H \in \Mat_3(E)$ a positive self-adjoint unit) admitting factorizations
-\begin{equation}\label{eq:genus-def}
-H = T^* T \quad (T \in \GL_3(D)), \qquad
-H = S_\ell^* S_\ell \quad (S_\ell \in \GL_3(E \otimes_{\Z} \Z_\ell) \text{ for every prime } \ell).
-\end{equation}
-Condition~\eqref{eq:genus-def} is independent of the representative in an $\Aut_F(A^3)$-equivalence class: replacing $H$ by $f^* H f$ with $f \in \GL_3(E)$ replaces $T$ by $Tf$ and $S_\ell$ by $S_\ell f$.
-Thus $U(A/F)$ counts the classes in the single rational and integral local isometry genus of the product polarization $\mu$, which itself contributes one class (so $U \ge 1$).
-
-\begin{theorem}\label{thm:cube}
-Let $A$ be a principally polarized abelian variety of dimension $g \ge 1$ over a subfield $F \subseteq \C$, with $E = \End_F(A)$ of $\Z$-rank $r$ and trace discriminant $\delta = \delta(A/F)$.
-Put $b = 3r$ and $C_0 = 2^{b^2} \delta^{3/2}$.
-Then
-\begin{equation}\label{eq:cube-bounds}
-\delta \le (2g)^r (4U^2 - 1)^{r(r-1)}
-\qquad\text{and}\qquad
-U \le \pi_F(A^3) \le (1 + 2 C_0^2)^{r b(b+1)/2}.
-\end{equation}
-\end{theorem}
-
-Since $r \le 4g^2$ (indeed $r \le 2g^2$ via the analytic representation $\End_F(A)\otimes_{\Z}\R \hookrightarrow \Mat_g(\C)$), Theorem~\ref{thm:cube} gives explicit two-sided polynomial bounds between $\delta(A/F)$ and $\pi_F(A^3)$ at fixed dimension $g$ (Figure~\ref{fig:cube-corridor}), unconditionally and without mass formulas.
-Narasimhan and Nori~\cite{NN81} proved qualitative finiteness of principal polarizations on any complex abelian variety modulo automorphisms, and explicit polarization counts have been studied for several classical families, including products of elliptic curves~\cite{HN65,Kan11,RS14}, abelian varieties with real or quaternionic multiplication~\cite{Lan87,Rot03}, and supersingular abelian surfaces in positive characteristic~\cite{IKO86} (Table~\ref{tab:comparison}).
-On $A$ itself, a principally polarized elliptic curve has $\pi_F(A) = 1$ regardless of its CM discriminant; passing to $A^3$ yields an explicit polynomial lower bound in arbitrary dimension directly from successive-minima gaps in $E$, using geometry of numbers alone without requiring any anti-self-adjoint structure in $E$ (which fails, for instance, for real multiplication).
-
-\begin{figure}[ht]
+\begin{figure}[t]
 \centering
 \begin{tikzpicture}[x=0.92cm, y=0.95cm, font=\small, >=Stealth]
   \node[anchor=west, font=\bfseries\small] at (0.0, 3.85) {Cube comparison in the $(\log\delta(A/F),\, \log U)$ plane (fixed $g \ge 1$)};
@@ -289,6 +248,56 @@ Theorem~\ref{thm:cube} unconditionally excludes both the upper-left wedge (above
 Over number fields of degree at most $d$ assuming weak Bombieri--Lang, the uniform Siegel moduli ceiling $\log U \le \log C$ (blue dashed segment, Proposition~\ref{prop:ppav-uniform}) meets the lower boundary to force $\delta(A/F) \le B(g,d)$.}
 \label{fig:cube-corridor}
 \end{figure}
+
+\begin{conjecture}[Weak Bombieri--Lang over number fields]\label{conj:wbl}
+For every smooth projective geometrically integral variety $X$ of general type and positive dimension over a number field $k$, the set of rational points $X(k)$ is not Zariski dense in $X$.
+\end{conjecture}
+
+\begin{theorem}\label{thm:coleman}
+Assume Conjecture~\ref{conj:wbl}.
+For each pair of positive integers $g$ and $d$, there are only finitely many isomorphism classes of rings $\End_{\Kbar}(A)$ as $A$ ranges over all abelian varieties of dimension $g$ defined over all number fields $K$ with $[K:\Q] \le d$.
+The same finiteness holds for the rings $\End_K(A)$.
+\end{theorem}
+
+Theorem~\ref{thm:coleman} controls the integral orders $\End_{\Kbar}(A)$ and $\End_K(A)$ (Figure~\ref{fig:overview}), not merely their rational algebras $\End(A)\otimes \Q$ (whose isomorphism classes alone do not bound the indices of integral orders).
+Combined with~\cite[Theorem~1.1]{Rem18} and~\cite[\S1, Theorems~4.1, 4.10, 5.2, and~6.2]{OSZ21}, Theorem~\ref{thm:coleman} shows that Conjecture~\ref{conj:wbl} implies uniform polarization degrees, height-free uniform isogenies, uniform torsion, Shafarevich's conjecture for K3 N\'eron--Severi lattices, V\'arilly-Alvarado's conjecture, and uniform Brauer-group bounds for abelian varieties and K3 surfaces.
+
+Our main unconditional result is a two-sided polynomial comparison between the endomorphism discriminant of a principally polarized abelian variety and the number of inequivalent principal polarizations on its cube.
+Let $A$ be a principally polarized abelian variety of dimension $g \ge 1$ over a subfield $F \subseteq \C$.
+Write $E = \End_F(A)$, $r = \rank_{\Z} E$, and $D = E \otimes_{\Z} \Q$.
+Let $\tr$ denote the trace on $H_1(A(\C), \Q)$, and define $\delta(A/F)$ to be the absolute discriminant of the integral symmetric bilinear pairing $(x,y) \mapsto \tr(xy)$ on $E$:
+\[
+\delta(A/F) = |\det(\tr(e_i e_j))_{1 \le i,j \le r}|
+\]
+for any $\Z$-basis $e_1, \dots, e_r$ of $E$.
+Because $(x,y) \mapsto \tr(xy)$ is generally indefinite, the absolute value is essential.
+This invariant requires no polarization on $A$, and it is independent of the embedding $F \hookrightarrow \C$ because $\tr$ agrees with the trace on a rational $\ell$-adic Tate module~\cite[\S3]{OSZ21}.
+
+By a \emph{polarization over $F$} we mean an $F$-homomorphism to the dual abelian variety geometrically induced by an ample line bundle.
+We count principal polarizations on $A^3$ over $F$ modulo pullback by automorphisms in $\Aut_F(A^3)$, denoting the number of equivalence classes by $\pi_F(A^3)$.
+Let $\mu$ be the product principal polarization on $A^3$, and let $x \mapsto x^*$ be the Rosati involution on $E$ induced by the given principal polarization of $A$, extended to matrices over $E$ or $D$ by combining transpose with entrywise involution.
+Define $U = U(A/F)$ to be the number of equivalence classes of principal polarizations on $A^3$ over $F$ represented by $\mu H$ (with $H \in \Mat_3(E)$ a positive self-adjoint unit) admitting factorizations
+\begin{equation}\label{eq:genus-def}
+H = T^* T \quad (T \in \GL_3(D)), \qquad
+H = S_\ell^* S_\ell \quad (S_\ell \in \GL_3(E \otimes_{\Z} \Z_\ell) \text{ for every prime } \ell).
+\end{equation}
+Condition~\eqref{eq:genus-def} is independent of the representative in an $\Aut_F(A^3)$-equivalence class: replacing $H$ by $f^* H f$ with $f \in \GL_3(E)$ replaces $T$ by $Tf$ and $S_\ell$ by $S_\ell f$.
+Thus $U(A/F)$ counts the classes in the single rational and integral local isometry genus of the product polarization $\mu$, which itself contributes one class (so $U \ge 1$).
+
+\begin{theorem}\label{thm:cube}
+Let $A$ be a principally polarized abelian variety of dimension $g \ge 1$ over a subfield $F \subseteq \C$, with $E = \End_F(A)$ of $\Z$-rank $r$ and trace discriminant $\delta = \delta(A/F)$.
+Put $b = 3r$ and $C_0 = 2^{b^2} \delta^{3/2}$.
+Then
+\begin{equation}\label{eq:cube-bounds}
+\delta \le (2g)^r (4U^2 - 1)^{r(r-1)}
+\qquad\text{and}\qquad
+U \le \pi_F(A^3) \le (1 + 2 C_0^2)^{r b(b+1)/2}.
+\end{equation}
+\end{theorem}
+
+Since $r \le 4g^2$ (indeed $r \le 2g^2$ via the analytic representation $\End_F(A)\otimes_{\Z}\R \hookrightarrow \Mat_g(\C)$), Theorem~\ref{thm:cube} gives explicit two-sided polynomial bounds between $\delta(A/F)$ and $\pi_F(A^3)$ at fixed dimension $g$ (Figure~\ref{fig:cube-corridor}), unconditionally and without mass formulas.
+Narasimhan and Nori~\cite{NN81} proved qualitative finiteness of principal polarizations on any complex abelian variety modulo automorphisms, and explicit polarization counts have been studied for several classical families, including products of elliptic curves~\cite{HN65,Kan11,RS14}, abelian varieties with real or quaternionic multiplication~\cite{Lan87,Rot03}, and supersingular abelian surfaces in positive characteristic~\cite{IKO86} (Table~\ref{tab:comparison}).
+On $A$ itself, a principally polarized elliptic curve has $\pi_F(A) = 1$ regardless of its CM discriminant; passing to $A^3$ yields an explicit polynomial lower bound in arbitrary dimension directly from successive-minima gaps in $E$, using geometry of numbers alone without requiring any anti-self-adjoint structure in $E$ (which fails, for instance, for real multiplication).
 
 \begin{remark}[Recent preprint on Conjecture~\ref{conj:wbl}]\label{rem:provenance}
 A public preprint dated December~11, 2026~\cite[Theorems~C(i) and~14.1]{OAI26} (for projective varieties with empty boundary divisor) states a theorem implying Conjecture~\ref{conj:wbl}.
@@ -1110,7 +1119,7 @@ Seeking both effectivity and a smaller moduli dimension motivates our third ques
 Can one obtain effective degree-uniform bounds on $\#\Acal_h(N)(L)$ (or directly on $\delta(A/F)$) from an effective height hypothesis such as truncated Vojta's conjecture, and can one eliminate the factor of $8$ in the moduli dimension $h = 24g$ arising from Zarhin's trick on non-principally polarized abelian varieties?
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begin{thebibliography}{BBDU26}
 \raggedright
