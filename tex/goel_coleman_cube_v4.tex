@@ -81,26 +81,32 @@
 \subjclass[2020]{Primary 11G10, 14K15; Secondary 11G18, 11H06, 14G05, 14K10}
 \keywords{Coleman's conjecture, Bombieri--Lang conjecture, abelian varieties, endomorphism rings, principal polarizations, Siegel moduli spaces, geometry of numbers}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 12, 2026.\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25142582}{December 12, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/MADSR.FAHDW}{mathpreprints.org/MADSR.FAHDW}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove that the weak Bombieri--Lang conjecture over number fields implies Coleman's endomorphism conjecture in every dimension: for abelian varieties of bounded dimension over number fields of bounded degree, only finitely many isomorphism classes of integral endomorphism rings occur, both over the ground field and over an algebraic closure. The main unconditional input is a two-sided polynomial comparison in fixed dimension between the endomorphism trace discriminant of a principally polarized abelian variety over a subfield of the complex numbers and the number of inequivalent principal polarizations on its cube. The lower bound already holds within the local isometry genus of the product polarization, without mass formulas, and compatible level structures place all resulting classes on a fixed Siegel moduli space over a common extension of bounded degree. These results are verified in Lean.\footnotemark[2]
+We prove that the weak Bombieri--Lang conjecture over number fields implies Coleman's endomorphism conjecture in every dimension: for abelian varieties of bounded dimension over number fields of bounded degree, only finitely many isomorphism classes of integral endomorphism rings occur, both over the ground field and over an algebraic closure. The main unconditional input is a two-sided polynomial comparison in fixed dimension between the endomorphism trace discriminant of a principally polarized abelian variety over a subfield of the complex numbers and the number of inequivalent principal polarizations on its cube. The lower bound already holds within the local isometry genus of the product polarization, without mass formulas, and compatible level structures place all resulting classes on a fixed Siegel moduli space over a common extension of bounded degree.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
-\chronitem 2026-12-13, 04:20:19 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_coleman-endomorphism-conjecture}).
-\chronitem 2026-12-13, 04:22:12 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25142582}{doi:10.5281/zenodo.25142582} (latest version at \href{https://doi.org/10.5281/zenodo.25142581}{doi:10.5281/zenodo.25142581}).
-\chronitem 2026-12-13, 04:29:27 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01578v1}{hexagon:2612.01578v1} (published live at 05:16:04 UTC the same day).
-\chronitem 2026-12-17, 22:57 UTC --- v2 (GitHub tag \texttt{v2} / Zenodo \href{https://doi.org/10.5281/zenodo.25361176}{doi:10.5281/zenodo.25361176}): Added verified Lean~4 formalization (\url{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v2/lean}).
-\chronitem 2026-12-20, 15:10 UTC --- v3 (this version; wording update, mathematics and Lean source unchanged): Zenodo \href{https://doi.org/10.5281/zenodo.25455268}{doi:10.5281/zenodo.25455268} and GitHub \url{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v3}}
-\footnotetext[2]{These results are verified in Lean~4 given the stated hypotheses described next, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Zero custom \mbox{axioms}; Lean source: \url{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v2/lean} --- Details: 17 statements are formalized. Twelve are proved outright: Theorem~\ref{thm:cube}, Lemmas~\ref{lem:det-beta}--\ref{lem:gram-determines}, Lemma~\ref{lem:scalar-W}, Proposition~\ref{prop:construct-Hm}, Lemmas~\ref{lem:gap-traps}--\ref{lem:valuation-growth}, the matrix statement opening Lemma~\ref{lem:mod3-rigidity}, the orthogonal trace splitting in the proof of Theorem~\ref{thm:coleman}, and a non-emptiness check for the class of orders considered. Those involving $E$ are stated for an abstract order $E$ with a positive Rosati involution, with principal polarizations on $A^3$ encoded as positive self-adjoint units $H \in \Mat_3(E)$ as in Section~\ref{sec:intro}; the standard dictionary between such $H$ and principal polarizations of an actual abelian variety $A^3$ is not itself formalized. The other five---Lemma~\ref{lem:uniform-fields}, Corollary~\ref{cor:uniform-siegel}, parts~(1)--(3) of Lemma~\ref{lem:mod3-rigidity}, Proposition~\ref{prop:ppav-uniform}, and Theorem~\ref{thm:coleman}---are proved from explicitly stated hypotheses: weak Bombieri--Lang (Conjecture~\ref{conj:wbl}); Lean statements of the cited results of \cite{AV96,Abr97,Bre22}, \cite{Bru20}, \cite{Zar23}, and \cite{OSZ21}; and an uninstantiated abstract arithmetic-geometry interface (\texttt{ArithmeticGeomContext}) encoding background assumptions on number fields, algebraic and abelian varieties, endomorphism rings, Weil pairings, fine Siegel moduli spaces, and Galois actions (Lean does not construct actual algebraic or abelian varieties).}
+{\renewcommand{\footnotesize}{\fontsize{5.6}{6.4}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-13, 04:22 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.25142582}{doi:10.5281/zenodo.25142582} (latest \href{https://doi.org/10.5281/zenodo.25142581}{25142581}) $\cdot$ \href{https://hexagonmath.org/2612.01578}{Hexagon 2612.01578}
+\item \textbf{2026-12-17, 23:00 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25361176}{doi:10.5281/zenodo.25361176} $\cdot$ \href{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v2}{GitHub v2}
+\item \textbf{2026-12-20, 15:40 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25455268}{doi:10.5281/zenodo.25455268} $\cdot$ \href{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 22:40 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25583029}{doi:10.5281/zenodo.25583029} $\cdot$ \href{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v4}{GitHub v4}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_coleman-endomorphism-conjecture/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 12 of 17 checked statements are proved unconditionally (the non-vacuity witness for abstract Rosati orders, Lemmas~2.1, 2.2, and~2.3, Lemma~3.1, Proposition~3.2, Lemmas~4.1, 4.2, and~4.3, the two-sided polynomial comparison and finiteness of polarization classes in~Theorem~1.3 for abstract Rosati orders, the integer-matrix mod-3 rigidity step of~Lemma~5.3, and the orthogonal trace splitting of~Section~6), and 5 (Lemma~5.1, Corollary~5.2, parts~(1)--(3) of~Lemma~5.3, Proposition~5.4, and~Theorem~1.2) are proved from weak Bombieri--Lang (Conjecture~1.1), cited uniformity, Siegel-moduli, Zarhin-trick, and ring-finiteness theorems from~\cite{AV96,Abr97,Bre22}, \cite{Bru20}, \cite{Zar23}, and~\cite{OSZ21}, and an uninstantiated abstract arithmetic-geometry interface encoding number fields, algebraic and abelian varieties, endomorphism rings, Weil pairings, Siegel moduli spaces, and Galois actions, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The geometric dictionary between principal polarizations of an actual abelian variety cube and matrix polarizations on an abstract Rosati order, the dimension-only consequence of~Theorem~1.3, and any construction of algebraic varieties, abelian varieties, Weil pairings, or Siegel moduli spaces are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1119,7 +1125,7 @@ Seeking both effectivity and a smaller moduli dimension motivates our third ques
 Can one obtain effective degree-uniform bounds on $\#\Acal_h(N)(L)$ (or directly on $\delta(A/F)$) from an effective height hypothesis such as truncated Vojta's conjecture, and can one eliminate the factor of $8$ in the moduli dimension $h = 24g$ arising from Zarhin's trick on non-principally polarized abelian varieties?
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{BBDU26}
 \raggedright
