@@ -1,0 +1,2 @@
+d4f357d624859fb41da24e414b933e0595b4a47041fcdc5edcb86add9718cff9  goel_coleman_cube_v4_frozen.pdf
+6c1df99aa89b8229c7e10d21c6aec6bed98f3e7957e6772e4c5bcc9d469a449e  goel_coleman_cube_v4_source.zip
